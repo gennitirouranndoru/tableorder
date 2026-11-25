@@ -1,0 +1,30 @@
+# 機密情報
+.env
+.env.*
+!.env.example
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Java / Maven
+target/
+*.class
+hs_err_pid*
+replay_pid*
+
+# Node.js
+node_modules/
+dist/
+.vite/
+coverage/
+
+# ログ
+*.log
+logs/

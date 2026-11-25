@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>カート | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="customer.css">
+  </head>
+  <body>
+    <main class="screen menu-screen cart-screen">
+      <header class="menu-header">
+        <div class="menu-heading">
+          <p class="store-mark store-mark-small" aria-hidden="true"></p>
+          <div>
+            <p class="store-name">三日月ハンバーガー</p>
+            <p class="table-name" id="table-label">テーブル A-1</p>
+          </div>
+        </div>
+      </header>
+
+      <h1 class="cart-title">カート</h1>
+      <p class="price-note">価格は税込です。</p>
+      <p class="cart-empty" id="cart-empty" hidden>カートに商品がありません。</p>
+      <section class="cart-list" id="cart-list" aria-label="カートの商品"></section>
+
+      <div class="order-bar">
+        <p class="total-row">
+          <span>税込合計</span>
+          <strong id="total-amount">0円</strong>
+        </p>
+        <button type="button" class="start-button" id="order-button" disabled>注文する</button>
+      </div>
+
+      <nav class="bottom-nav" aria-label="顧客メニュー">
+        <a href="menu.html" id="menu-link">メニュー</a>
+        <a href="cart.html" id="cart-link" aria-current="page">カート<span class="cart-count" id="cart-count" hidden>0</span></a>
+        <a href="orders.html" id="orders-link">注文履歴</a>
+        <button type="button" class="call-button" id="call-button">呼び出し</button>
+      </nav>
+
+      <p class="toast" id="toast" hidden></p>
+    </main>
+
+    <dialog class="sheet" id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+      <h2 id="confirm-dialog-title">注文内容の確認</h2>
+      <ul class="confirm-list" id="confirm-list"></ul>
+      <p class="confirm-total">
+        <span>税込合計</span>
+        <strong id="confirm-total">0円</strong>
+      </p>
+      <div class="sheet-actions">
+        <button type="button" class="start-button" id="place-order-button">注文を確定する</button>
+        <button type="button" class="secondary-button" id="confirm-close-button">閉じる</button>
+      </div>
+    </dialog>
+
+    <dialog class="sheet" id="call-dialog" aria-labelledby="call-dialog-title">
+      <h2 id="call-dialog-title">呼び出し</h2>
+      <div class="sheet-actions">
+        <button type="button" class="call-option" data-call-type="STAFF">店員呼び出し</button>
+        <button type="button" class="call-option" data-call-type="WATER">お水</button>
+        <button type="button" class="call-option" data-call-type="CHECKOUT">お会計</button>
+      </div>
+      <p class="call-message" id="call-message" role="status"></p>
+      <div class="sheet-actions">
+        <button type="button" class="secondary-button" id="call-close-button">閉じる</button>
+      </div>
+    </dialog>
+
+    <script src="cart.js"></script>
+  </body>
+</html>

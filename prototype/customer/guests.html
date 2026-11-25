@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>人数入力 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="customer.css">
+  </head>
+  <body>
+    <main class="screen">
+      <header class="store-header">
+        <p class="store-mark" aria-hidden="true"></p>
+        <p class="store-name">三日月ハンバーガー</p>
+        <p class="table-name">テーブル A-1</p>
+      </header>
+
+      <section class="guest-panel" aria-labelledby="guest-heading">
+        <h1 id="guest-heading">何名でご利用ですか？</h1>
+        <p class="lead">1名から20名まで選べます。</p>
+        <div class="guest-grid" role="group" aria-label="人数">
+          <button type="button" class="guest-count" data-guest-count="1" aria-label="1名" aria-pressed="false">1</button>
+          <button type="button" class="guest-count" data-guest-count="2" aria-label="2名" aria-pressed="false">2</button>
+          <button type="button" class="guest-count" data-guest-count="3" aria-label="3名" aria-pressed="false">3</button>
+          <button type="button" class="guest-count" data-guest-count="4" aria-label="4名" aria-pressed="false">4</button>
+          <button type="button" class="guest-count" data-guest-count="5" aria-label="5名" aria-pressed="false">5</button>
+          <button type="button" class="guest-count" data-guest-count="6" aria-label="6名" aria-pressed="false">6</button>
+          <button type="button" class="guest-count" data-guest-count="7" aria-label="7名" aria-pressed="false">7</button>
+          <button type="button" class="guest-count" data-guest-count="8" aria-label="8名" aria-pressed="false">8</button>
+          <button type="button" class="guest-count" data-guest-count="9" aria-label="9名" aria-pressed="false">9</button>
+          <button type="button" class="guest-count" data-guest-count="10" aria-label="10名" aria-pressed="false">10</button>
+          <button type="button" class="guest-count" data-guest-count="11" aria-label="11名" aria-pressed="false">11</button>
+          <button type="button" class="guest-count" data-guest-count="12" aria-label="12名" aria-pressed="false">12</button>
+          <button type="button" class="guest-count" data-guest-count="13" aria-label="13名" aria-pressed="false">13</button>
+          <button type="button" class="guest-count" data-guest-count="14" aria-label="14名" aria-pressed="false">14</button>
+          <button type="button" class="guest-count" data-guest-count="15" aria-label="15名" aria-pressed="false">15</button>
+          <button type="button" class="guest-count" data-guest-count="16" aria-label="16名" aria-pressed="false">16</button>
+          <button type="button" class="guest-count" data-guest-count="17" aria-label="17名" aria-pressed="false">17</button>
+          <button type="button" class="guest-count" data-guest-count="18" aria-label="18名" aria-pressed="false">18</button>
+          <button type="button" class="guest-count" data-guest-count="19" aria-label="19名" aria-pressed="false">19</button>
+          <button type="button" class="guest-count" data-guest-count="20" aria-label="20名" aria-pressed="false">20</button>
+        </div>
+      </section>
+
+      <div class="action-bar">
+        <button type="button" class="start-button" id="start-button" disabled>はじめる</button>
+      </div>
+    </main>
+    <script src="guests.js"></script>
+  </body>
+</html>

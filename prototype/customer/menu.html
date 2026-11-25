@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>メニュー | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="customer.css">
+  </head>
+  <body>
+    <main class="screen menu-screen">
+      <header class="menu-header">
+        <div class="menu-heading">
+          <p class="store-mark store-mark-small" aria-hidden="true"></p>
+          <div>
+            <p class="store-name">三日月ハンバーガー</p>
+            <p class="table-name" id="table-label">テーブル A-1</p>
+          </div>
+        </div>
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="カテゴリ"></div>
+      </header>
+
+      <p class="price-note">価格は税込です。</p>
+      <section class="dish-list" id="dish-list" aria-label="商品"></section>
+
+      <nav class="bottom-nav" aria-label="顧客メニュー">
+        <a href="menu.html" id="menu-link" aria-current="page">メニュー</a>
+        <a href="cart.html" id="cart-link">カート<span class="cart-count" id="cart-count" hidden>0</span></a>
+        <a href="orders.html" id="orders-link">注文履歴</a>
+        <button type="button" class="call-button" id="call-button">呼び出し</button>
+      </nav>
+
+      <p class="toast" id="toast" hidden></p>
+    </main>
+
+    <dialog class="sheet" id="dish-dialog" aria-labelledby="dish-dialog-title">
+      <div class="sheet-image" id="dish-dialog-image"></div>
+      <h2 id="dish-dialog-title"></h2>
+      <p class="sheet-price" id="dish-dialog-price"></p>
+      <p class="sheet-description" id="dish-dialog-description"></p>
+      <p class="sold-out-label" id="dish-dialog-sold-out" hidden>売り切れ</p>
+      <div class="quantity-row" id="quantity-row">
+        <span>数量</span>
+        <div class="quantity-controls">
+          <button type="button" id="quantity-decrease" aria-label="数量を減らす">−</button>
+          <span class="quantity-value" id="quantity-value">1</span>
+          <button type="button" id="quantity-increase" aria-label="数量を増やす">＋</button>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="start-button" id="add-button">カートに追加</button>
+        <button type="button" class="secondary-button" id="dish-close-button">閉じる</button>
+      </div>
+    </dialog>
+
+    <dialog class="sheet" id="call-dialog" aria-labelledby="call-dialog-title">
+      <h2 id="call-dialog-title">呼び出し</h2>
+      <div class="sheet-actions">
+        <button type="button" class="call-option" data-call-type="STAFF">店員呼び出し</button>
+        <button type="button" class="call-option" data-call-type="WATER">お水</button>
+        <button type="button" class="call-option" data-call-type="CHECKOUT">お会計</button>
+      </div>
+      <p class="call-message" id="call-message" role="status"></p>
+      <div class="sheet-actions">
+        <button type="button" class="secondary-button" id="call-close-button">閉じる</button>
+      </div>
+    </dialog>
+
+    <script src="menu.js"></script>
+  </body>
+</html>

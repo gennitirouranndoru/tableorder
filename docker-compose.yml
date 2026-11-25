@@ -1,0 +1,31 @@
+# ローカル開発用の MySQL 8.4。
+# パスワードは .env に置き、このファイルには書かない。
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: tableorder-mysql
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD が未設定です。.env を確認してください}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tableorder}
+      MYSQL_USER: ${MYSQL_USER:-tableorder}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD が未設定です。.env を確認してください}
+      TZ: Asia/Tokyo
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      # 日本には夏時間がないため、タイムゾーンテーブルを使わず +09:00 で Asia/Tokyo に合わせる
+      - --default-time-zone=+09:00
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+volumes:
+  mysql-data:
