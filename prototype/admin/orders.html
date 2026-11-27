@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>注文一覧 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="side-nav">
+        <div class="side-brand">
+          <img class="store-mark-small" src="../../frontend/public/mikazuki-mark.svg" alt="">
+          <span>三日月ハンバーガー</span>
+        </div>
+        <nav aria-label="店舗メニュー">
+          <a href="dashboard.html">ダッシュボード</a>
+          <a href="orders.html" aria-current="page">注文一覧</a>
+          <a href="menu.html">メニュー管理</a>
+          <a href="tables.html">テーブル管理</a>
+          <a href="stats.html">売上統計</a>
+          <a href="settings.html">設定</a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <h1>注文一覧</h1>
+          <div class="header-actions">
+            <button type="button" class="outline-button">通知音を有効にする</button>
+            <button type="button" class="text-button">ログアウト</button>
+          </div>
+        </header>
+
+        <p class="page-note">本日の注文 5件（新しい順）。価格は税込です。</p>
+
+        <section class="order-feed" aria-label="注文一覧">
+          <article class="order-card">
+            <div class="order-card-side">
+              <strong class="order-table">A-2</strong>
+              <time>20:12</time>
+            </div>
+            <ul class="order-items">
+              <li>
+                <span class="item-name">三日月バーガー</span>
+                <span class="item-qty">× 2</span>
+                <a class="cancel-link" href="#cancel-dialog">取消</a>
+              </li>
+              <li>
+                <span class="item-name">ポテト</span>
+                <span class="item-qty">× 1</span>
+                <a class="cancel-link" href="#cancel-dialog">取消</a>
+              </li>
+              <li>
+                <span class="item-name">コーラ</span>
+                <span class="item-qty">× 2</span>
+                <a class="cancel-link" href="#cancel-dialog">取消</a>
+              </li>
+            </ul>
+            <div class="order-card-actions">
+              <button type="button" class="outline-button">伝票印刷</button>
+            </div>
+          </article>
+
+          <article class="order-card">
+            <div class="order-card-side">
+              <strong class="order-table">カウンター 1</strong>
+              <time>20:03</time>
+            </div>
+            <ul class="order-items">
+              <li>
+                <span class="item-name">チーズバーガー</span>
+                <span class="item-qty">× 1</span>
+                <a class="cancel-link" href="#cancel-dialog">取消</a>
+              </li>
+            </ul>
+            <div class="order-card-actions">
+              <button type="button" class="outline-button">伝票印刷</button>
+            </div>
+          </article>
+
+          <article class="order-card">
+            <div class="order-card-side">
+              <strong class="order-table">A-1</strong>
+              <time>19:42</time>
+            </div>
+            <ul class="order-items">
+              <li>
+                <span class="item-name">三日月バーガー</span>
+                <span class="item-qty">× 1</span>
+                <a class="cancel-link" href="#cancel-dialog">取消</a>
+              </li>
+              <li>
+                <span class="item-name">ポテト</span>
+                <span class="item-qty">× 1<small>（1点取消）</small></span>
+                <a class="cancel-link" href="#cancel-dialog">取消</a>
+              </li>
+              <li class="is-cancelled">
+                <span class="item-name">コーラ</span>
+                <span class="item-qty">× 1</span>
+                <span class="cancelled-label">取消</span>
+              </li>
+            </ul>
+            <div class="order-card-actions">
+              <button type="button" class="outline-button">伝票印刷</button>
+            </div>
+          </article>
+
+          <article class="order-card is-closed">
+            <div class="order-card-side">
+              <strong class="order-table">A-3</strong>
+              <time>18:55</time>
+              <span class="closed-tag">会計済み</span>
+            </div>
+            <ul class="order-items">
+              <li>
+                <span class="item-name">ダブル三日月バーガー</span>
+                <span class="item-qty">× 2</span>
+              </li>
+              <li>
+                <span class="item-name">三日月シェイク</span>
+                <span class="item-qty">× 2</span>
+              </li>
+            </ul>
+            <div class="order-card-actions">
+              <button type="button" class="outline-button">伝票印刷</button>
+            </div>
+          </article>
+
+          <article class="order-card is-closed">
+            <div class="order-card-side">
+              <strong class="order-table">A-5</strong>
+              <time>18:20</time>
+              <span class="closed-tag">強制クローズ</span>
+            </div>
+            <ul class="order-items">
+              <li>
+                <span class="item-name">チーズバーガー</span>
+                <span class="item-qty">× 10</span>
+              </li>
+            </ul>
+            <div class="order-card-actions">
+              <button type="button" class="outline-button">伝票印刷</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="cancel-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+      <div class="modal">
+        <h2 id="cancel-title">注文を取り消しますか？</h2>
+        <p class="modal-target">A-2　三日月バーガー × 2</p>
+        <label class="field" for="cancel-quantity">取り消す数量</label>
+        <div class="quantity-stepper">
+          <button type="button" aria-label="減らす">−</button>
+          <input id="cancel-quantity" type="number" value="1" min="1" max="2">
+          <button type="button" aria-label="増やす">＋</button>
+        </div>
+        <p class="modal-note">取り消した商品はテーブルの合計金額から除外されます。</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="danger-button" href="#">取り消す</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

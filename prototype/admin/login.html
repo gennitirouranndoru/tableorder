@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ログイン | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <main class="login-page">
+      <section class="brand-panel" aria-label="店舗">
+        <img class="store-mark" src="../../frontend/public/mikazuki-mark.svg" alt="">
+        <p class="store-name">三日月ハンバーガー</p>
+        <p class="brand-title">店舗管理</p>
+      </section>
+
+      <section class="form-panel">
+        <div class="login-card">
+          <h1 id="login-heading">ログイン</h1>
+          <p class="lead">管理者パスワードを入力してください。</p>
+          <form id="login-form">
+            <label class="field" for="password">パスワード</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="login-message" required>
+            <p class="login-message" id="login-message" role="alert" hidden></p>
+            <button type="submit" class="login-button" id="login-button">ログイン</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script src="login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>テーブル詳細・会計 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="side-nav">
+        <div class="side-brand">
+          <img class="store-mark-small" src="../../frontend/public/mikazuki-mark.svg" alt="">
+          <span>三日月ハンバーガー</span>
+        </div>
+        <nav aria-label="店舗メニュー">
+          <a href="dashboard.html" aria-current="page">ダッシュボード</a>
+          <a href="orders.html">注文一覧</a>
+          <a href="menu.html">メニュー管理</a>
+          <a href="tables.html">テーブル管理</a>
+          <a href="stats.html">売上統計</a>
+          <a href="settings.html">設定</a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <a class="back-link" href="dashboard.html">← ダッシュボードに戻る</a>
+        <header class="admin-header">
+          <div class="session-title">
+            <h1>A-3</h1>
+            <span class="status-tag status-tag-vacant">空席</span>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="outline-button">通知音を有効にする</button>
+            <button type="button" class="text-button">ログアウト</button>
+          </div>
+        </header>
+
+        <p class="closed-banner">直前の利用（18:48〜19:36）は<strong>会計済み</strong>です。</p>
+
+        <div class="session-body">
+          <section class="session-orders" aria-labelledby="orders-heading">
+            <div class="section-head">
+              <h2 id="orders-heading">注文明細</h2>
+              <span class="section-note">注文 1件（注文時刻順）。価格は税込です。</span>
+            </div>
+
+            <article class="session-order">
+              <h3><time>18:55</time>のご注文</h3>
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th scope="col">商品</th>
+                    <th scope="col" class="num">単価</th>
+                    <th scope="col" class="num">数量</th>
+                    <th scope="col" class="num">金額</th>
+                    <th scope="col"><span class="visually-hidden">操作</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="item-name">ダブル三日月バーガー</td>
+                    <td class="num">1,280円</td>
+                    <td class="num">2</td>
+                    <td class="num">2,560円</td>
+                    <td class="action"></td>
+                  </tr>
+                  <tr>
+                    <td class="item-name">三日月シェイク</td>
+                    <td class="num">520円</td>
+                    <td class="num">2</td>
+                    <td class="num">1,040円</td>
+                    <td class="action"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+          </section>
+
+          <aside class="checkout-panel" aria-labelledby="checkout-heading">
+            <h2 id="checkout-heading">会計</h2>
+            <dl class="session-info">
+              <div><dt>人数</dt><dd>2名</dd></div>
+              <div><dt>利用開始</dt><dd>18:48</dd></div>
+              <div><dt>終了</dt><dd>19:36（会計済み）</dd></div>
+            </dl>
+            <dl class="checkout-total">
+              <div class="total-line"><dt>税込合計</dt><dd>3,600円</dd></div>
+              <div class="tax-line"><dt>（内消費税 10%）</dt><dd>327円</dd></div>
+            </dl>
+            <div class="checkout-actions">
+              <button type="button" class="outline-button wide-button">会計伝票を表示</button>
+            </div>
+            <div class="reopen-area">
+              <p>誤って会計済み・強制クローズにした場合は、元の人数・注文履歴のまま利用中に戻せます。</p>
+              <a class="primary-button wide-button" href="#reopen-dialog">直前の利用を再開</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="reopen-dialog" role="dialog" aria-modal="true" aria-labelledby="reopen-title">
+      <div class="modal">
+        <h2 id="reopen-title">直前の利用を再開しますか？</h2>
+        <p class="modal-target">A-3　2名　税込合計 3,600円</p>
+        <p class="modal-note">テーブルが利用中に戻り、お客様の端末から引き続き注文できます。再び会計済みにするまで、この利用は売上統計に含まれません。</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="primary-button" href="#">再開する</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

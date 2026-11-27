@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ダッシュボード | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="side-nav">
+        <div class="side-brand">
+          <img class="store-mark-small" src="../../frontend/public/mikazuki-mark.svg" alt="">
+          <span>三日月ハンバーガー</span>
+        </div>
+        <nav aria-label="店舗メニュー">
+          <a href="dashboard.html" aria-current="page">ダッシュボード</a>
+          <a href="orders.html">注文一覧</a>
+          <a href="menu.html">メニュー管理</a>
+          <a href="tables.html">テーブル管理</a>
+          <a href="stats.html">売上統計</a>
+          <a href="settings.html">設定</a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <h1>ダッシュボード</h1>
+          <div class="header-actions">
+            <button type="button" class="outline-button">通知音を有効にする</button>
+            <button type="button" class="text-button">ログアウト</button>
+          </div>
+        </header>
+
+        <div class="dashboard-body">
+          <section class="table-section" aria-labelledby="table-heading">
+            <div class="section-head">
+              <h2 id="table-heading">テーブル状況</h2>
+              <ul class="status-legend">
+                <li><span class="dot dot-vacant"></span>空席 3</li>
+                <li><span class="dot dot-in-use"></span>利用中 3</li>
+                <li><span class="dot dot-checkout"></span>会計待ち 2</li>
+              </ul>
+            </div>
+
+            <div class="table-grid">
+              <a class="table-card status-checkout" href="session.html">
+                <div class="table-card-head">
+                  <strong>A-1</strong>
+                  <span class="status-tag">会計待ち</span>
+                </div>
+                <dl>
+                  <div><dt>人数</dt><dd>4名</dd></div>
+                  <div><dt>経過</dt><dd>1時間12分</dd></div>
+                  <div><dt>合計</dt><dd>6,480円</dd></div>
+                </dl>
+              </a>
+
+              <a class="table-card status-in-use" href="session.html">
+                <div class="table-card-head">
+                  <strong>A-2</strong>
+                  <span class="status-tag">利用中</span>
+                </div>
+                <dl>
+                  <div><dt>人数</dt><dd>2名</dd></div>
+                  <div><dt>経過</dt><dd>38分</dd></div>
+                  <div><dt>合計</dt><dd>2,860円</dd></div>
+                </dl>
+              </a>
+
+              <a class="table-card status-vacant" href="session-closed.html">
+                <div class="table-card-head">
+                  <strong>A-3</strong>
+                  <span class="status-tag">空席</span>
+                </div>
+              </a>
+
+              <a class="table-card status-in-use" href="session.html">
+                <div class="table-card-head">
+                  <strong>A-4</strong>
+                  <span class="status-tag">利用中</span>
+                </div>
+                <dl>
+                  <div><dt>人数</dt><dd>3名</dd></div>
+                  <div><dt>経過</dt><dd>15分</dd></div>
+                  <div><dt>合計</dt><dd>0円</dd></div>
+                </dl>
+              </a>
+
+              <div class="table-card status-vacant">
+                <div class="table-card-head">
+                  <strong>A-5</strong>
+                  <span class="status-tag">空席</span>
+                </div>
+              </div>
+
+              <a class="table-card status-checkout" href="session.html">
+                <div class="table-card-head">
+                  <strong>A-6</strong>
+                  <span class="status-tag">会計待ち</span>
+                </div>
+                <dl>
+                  <div><dt>人数</dt><dd>1名</dd></div>
+                  <div><dt>経過</dt><dd>52分</dd></div>
+                  <div><dt>合計</dt><dd>1,320円</dd></div>
+                </dl>
+              </a>
+
+              <a class="table-card status-in-use" href="session.html">
+                <div class="table-card-head">
+                  <strong>カウンター 1</strong>
+                  <span class="status-tag">利用中</span>
+                </div>
+                <dl>
+                  <div><dt>人数</dt><dd>1名</dd></div>
+                  <div><dt>経過</dt><dd>24分</dd></div>
+                  <div><dt>合計</dt><dd>980円</dd></div>
+                </dl>
+              </a>
+
+              <div class="table-card status-vacant">
+                <div class="table-card-head">
+                  <strong>カウンター 2</strong>
+                  <span class="status-tag">空席</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="call-section" aria-labelledby="call-heading">
+            <div class="section-head">
+              <h2 id="call-heading">呼び出し履歴</h2>
+            </div>
+            <ol class="call-list">
+              <li>
+                <time>20:05</time>
+                <span class="call-table">A-1</span>
+                <span class="call-type call-checkout">お会計</span>
+              </li>
+              <li>
+                <time>19:58</time>
+                <span class="call-table">A-6</span>
+                <span class="call-type call-checkout">お会計</span>
+              </li>
+              <li>
+                <time>19:51</time>
+                <span class="call-table">A-2</span>
+                <span class="call-type call-water">お水</span>
+              </li>
+              <li>
+                <time>19:47</time>
+                <span class="call-table">カウンター 1</span>
+                <span class="call-type call-staff">店員呼び出し</span>
+              </li>
+              <li>
+                <time>19:30</time>
+                <span class="call-table">A-1</span>
+                <span class="call-type call-water">お水</span>
+              </li>
+              <li>
+                <time>19:12</time>
+                <span class="call-table">A-4</span>
+                <span class="call-type call-staff">店員呼び出し</span>
+              </li>
+            </ol>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

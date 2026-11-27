@@ -1,0 +1,1131 @@
+:root {
+  --paper: #f3eee4;
+  --ink: #2b241c;
+  --muted: #6f6458;
+  --card: #fffdf8;
+  --line: #e3d5c2;
+  --gold: #e0a11a;
+  --ketchup: #b42318;
+  --ketchup-pressed: #8e1b12;
+  --disabled: #d8cec0;
+  --disabled-text: #8d8274;
+  --shadow: 0 18px 48px rgba(43, 36, 28, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", sans-serif;
+  background: var(--paper);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(420px, 0.9fr) minmax(520px, 1.1fr);
+}
+
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(224, 161, 26, 0.32), transparent 34%),
+    var(--ink);
+  color: var(--paper);
+}
+
+.store-mark {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  object-fit: contain;
+}
+
+.store-name {
+  margin: 28px 0 0;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+}
+
+.brand-title {
+  margin: 12px 0 0;
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+.form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px;
+  background: var(--paper);
+}
+
+.login-card {
+  width: min(100%, 420px);
+}
+
+.login-card h1 {
+  margin: 0;
+  font-size: 36px;
+  letter-spacing: 0.06em;
+}
+
+.lead {
+  margin: 12px 0 36px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.field {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#password {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+#password:focus {
+  outline: 2px solid var(--gold);
+  border-color: var(--gold);
+}
+
+#password:disabled {
+  background: var(--disabled);
+  color: var(--disabled-text);
+  box-shadow: none;
+}
+
+.login-message {
+  margin: 16px 0 0;
+  color: var(--ketchup);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.login-button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 28px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ketchup);
+  color: var(--card);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.login-button:hover:not(:disabled) {
+  background: var(--ketchup-pressed);
+}
+
+.login-button:disabled {
+  background: var(--disabled);
+  color: var(--disabled-text);
+  cursor: not-allowed;
+}
+
+@media (max-width: 960px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel,
+  .form-panel {
+    padding: 40px 32px;
+  }
+
+  .brand-panel {
+    min-height: 280px;
+  }
+
+  .brand-title {
+    font-size: 40px;
+  }
+}
+
+/* 店舗側の共通レイアウト */
+
+.admin-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+
+.side-nav {
+  padding: 24px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.store-mark-small {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.side-nav nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.side-nav a {
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--paper);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.side-nav a:hover {
+  background: rgba(243, 238, 228, 0.1);
+}
+
+.side-nav a[aria-current="page"] {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.admin-main {
+  min-width: 0;
+  padding: 24px 32px 40px;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.admin-header h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.outline-button,
+.text-button {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.outline-button {
+  border: 1px solid var(--ketchup);
+  background: var(--card);
+  color: var(--ketchup);
+  font-weight: 700;
+}
+
+.text-button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+/* ダッシュボード */
+
+.dashboard-body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.table-section,
+.call-section {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.status-legend {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot-vacant {
+  background: var(--disabled);
+}
+
+.dot-in-use {
+  background: var(--gold);
+}
+
+.dot-checkout {
+  background: var(--ketchup);
+}
+
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.table-card {
+  min-height: 140px;
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-left-width: 8px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.table-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.table-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.table-card-head strong {
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.status-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table-card dl {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.table-card dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+.table-card dt {
+  color: var(--muted);
+}
+
+.table-card dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.status-vacant {
+  border-color: var(--line);
+  border-left-color: var(--disabled);
+  background: #f7f3ec;
+}
+
+.status-vacant .status-tag {
+  background: var(--disabled);
+  color: var(--muted);
+}
+
+.status-in-use {
+  border-color: #f0d9a6;
+  border-left-color: var(--gold);
+}
+
+.status-in-use .status-tag {
+  background: #fbecc8;
+  color: #7a5408;
+}
+
+.status-checkout {
+  border-color: #f0b8b2;
+  border-left-color: var(--ketchup);
+  background: #fff4f2;
+}
+
+.status-checkout .status-tag {
+  background: var(--ketchup);
+  color: var(--card);
+}
+
+.call-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.call-list li {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.call-list li:last-child {
+  border-bottom: 0;
+}
+
+.call-list time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.call-table {
+  font-weight: 700;
+}
+
+.call-type {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.call-staff {
+  background: #e7e1d8;
+  color: var(--ink);
+}
+
+.call-water {
+  background: #dcecf5;
+  color: #1f5673;
+}
+
+.call-checkout {
+  background: #fbe3e0;
+  color: var(--ketchup);
+}
+
+@media (max-width: 1100px) {
+  .dashboard-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 注文一覧 */
+
+.page-note {
+  margin: -8px 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.order-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order-card {
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  gap: 20px;
+  align-items: start;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--gold);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.order-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.order-table {
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.order-card-side time {
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.closed-tag {
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--disabled);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order-items {
+  max-width: 640px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-items li {
+  display: grid;
+  grid-template-columns: 1fr 140px 56px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 15px;
+}
+
+.order-items li:last-child {
+  border-bottom: 0;
+}
+
+.item-name {
+  font-weight: 700;
+}
+
+.item-qty {
+  font-variant-numeric: tabular-nums;
+}
+
+.item-qty small {
+  margin-left: 4px;
+  color: var(--ketchup);
+  font-size: 12px;
+}
+
+.cancel-link {
+  justify-self: end;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ketchup);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.cancel-link:hover {
+  border-color: var(--ketchup);
+}
+
+.order-items li.is-cancelled .item-name,
+.order-items li.is-cancelled .item-qty {
+  color: var(--disabled-text);
+  text-decoration: line-through;
+}
+
+.cancelled-label {
+  justify-self: end;
+  color: var(--ketchup);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.order-card.is-closed {
+  border-left-color: var(--disabled);
+  background: #f7f3ec;
+}
+
+.order-card.is-closed .item-name {
+  color: var(--muted);
+}
+
+/* 取消の確認ダイアログ（:target で表示） */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(43, 36, 28, 0.45);
+}
+
+.modal-backdrop:target {
+  display: flex;
+}
+
+.modal {
+  width: min(100% - 32px, 400px);
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.modal h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.modal-target {
+  margin: 0 0 20px;
+  font-weight: 700;
+}
+
+.quantity-stepper {
+  display: flex;
+  width: 160px;
+}
+
+.quantity-stepper button {
+  width: 44px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.quantity-stepper button:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.quantity-stepper button:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.quantity-stepper input {
+  width: 72px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-width: 1px 0;
+  text-align: center;
+}
+
+.modal-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modal-actions a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.danger-button {
+  min-height: 38px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--ketchup);
+  color: var(--card);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.danger-button:hover {
+  background: var(--ketchup-pressed);
+}
+
+/* テーブル詳細・会計 */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.session-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.status-tag-checkout {
+  background: var(--ketchup);
+  color: var(--card);
+}
+
+.status-tag-in-use {
+  background: #fbecc8;
+  color: #7a5408;
+}
+
+.status-tag-vacant {
+  background: var(--disabled);
+  color: var(--muted);
+}
+
+.closed-banner {
+  margin: -8px 0 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7f3ec;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.closed-banner strong {
+  color: var(--ink);
+}
+
+.session-body {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.session-orders,
+.checkout-panel {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.section-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.session-order + .session-order {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.session-order h3 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.session-order h3 time {
+  margin-right: 4px;
+  color: var(--ink);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.detail-table th {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.detail-table td {
+  padding: 9px 8px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.detail-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.detail-table .num {
+  width: 96px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.detail-table td.num small {
+  margin-left: 4px;
+  color: var(--ketchup);
+  font-size: 12px;
+}
+
+.detail-table .action {
+  width: 72px;
+  text-align: right;
+}
+
+.detail-table .cancel-link,
+.detail-table .cancelled-label {
+  display: inline-block;
+}
+
+.detail-table tr.is-cancelled .item-name,
+.detail-table tr.is-cancelled td.num {
+  color: var(--disabled-text);
+  text-decoration: line-through;
+}
+
+.checkout-panel {
+  position: sticky;
+  top: 24px;
+}
+
+.checkout-panel h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.session-info,
+.checkout-total {
+  margin: 0;
+}
+
+.session-info div,
+.checkout-total div {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.session-info {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.session-info dt,
+.tax-line dt,
+.tax-line dd {
+  color: var(--muted);
+}
+
+.session-info dd,
+.checkout-total dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-total {
+  padding: 12px 0 4px;
+}
+
+.total-line {
+  align-items: baseline;
+}
+
+.total-line dt {
+  font-weight: 700;
+}
+
+.total-line dd {
+  font-size: 30px;
+  letter-spacing: 0.02em;
+}
+
+.tax-line {
+  font-size: 13px;
+}
+
+.tax-line dd {
+  font-weight: 400;
+}
+
+.checkout-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.wide-button {
+  width: 100%;
+  justify-content: center;
+}
+
+.primary-button,
+.danger-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary-button {
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.primary-button:hover {
+  background: #000;
+}
+
+.checkout-actions .primary-button {
+  min-height: 52px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+
+.force-close-area,
+.reopen-area {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.force-close-area p,
+.reopen-area p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.danger-outline-button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ketchup);
+}
+
+.danger-outline-button:hover {
+  border-color: var(--ketchup);
+}
+
+a.outline-button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.primary-button:disabled {
+  background: var(--disabled);
+  color: var(--disabled-text);
+  cursor: not-allowed;
+}
+
+.reopen-reason {
+  margin: 10px 0 8px;
+  color: var(--ketchup);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.reopen-area .back-link {
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .session-body {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-panel {
+    position: static;
+  }
+}
+
+/* 会計伝票（画面表示のみ。印刷はしない） */
+
+.receipt-modal {
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: #e7e1d8;
+  box-shadow: var(--shadow);
+}
+
+.receipt-modal .modal-actions {
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.receipt {
+  width: 300px;
+  padding: 24px 20px 28px;
+  background: #fff;
+  color: #000;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.receipt-head {
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #000;
+  text-align: center;
+}
+
+.receipt-store {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.receipt-kind {
+  margin: 2px 0 0;
+}
+
+.receipt-meta,
+.receipt-total {
+  margin: 0;
+}
+
+.receipt-meta {
+  padding: 8px 0;
+  border-bottom: 1px dashed #000;
+}
+
+.receipt-meta div,
+.receipt-total div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt-meta dd,
+.receipt-total dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-items {
+  width: 100%;
+  border-collapse: collapse;
+  border-bottom: 1px dashed #000;
+}
+
+.receipt-items td {
+  padding: 4px 0;
+  vertical-align: top;
+}
+
+.receipt-items small {
+  font-size: 11px;
+}
+
+.receipt-items .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-total {
+  padding: 8px 0;
+}
+
+.receipt-total-line {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.receipt-foot {
+  margin: 12px 0 0;
+  text-align: center;
+}

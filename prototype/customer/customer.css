@@ -53,24 +53,11 @@ button {
 }
 
 .store-mark {
+  display: block;
   width: 44px;
   height: 44px;
   margin: 0 auto 12px;
-  border-radius: 50%;
-  background: var(--ink);
-  position: relative;
-  overflow: hidden;
-}
-
-.store-mark::after {
-  content: "";
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--paper);
-  top: 5px;
-  left: 14px;
+  object-fit: contain;
 }
 
 .store-name {
@@ -181,13 +168,6 @@ button {
   height: 36px;
   margin: 0;
   flex: none;
-}
-
-.store-mark-small::after {
-  width: 28px;
-  height: 28px;
-  top: 4px;
-  left: 11px;
 }
 
 .menu-heading .store-name,
@@ -594,5 +574,80 @@ button {
   justify-content: space-between;
   margin: 16px 0 0;
   font-size: 18px;
+  font-weight: 700;
+}
+
+.orders-screen .bottom-nav {
+  margin-top: 0;
+}
+
+.orders-title {
+  margin: 8px 16px 0;
+  font-size: 22px;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 16px 12px;
+}
+
+.order-group {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.order-time {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.order-lines {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.order-line-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.order-line.is-cancelled .order-line-name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.order-line-meta {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.order-line-amount {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cancelled-label {
+  color: var(--ketchup);
+  font-size: 13px;
   font-weight: 700;
 }

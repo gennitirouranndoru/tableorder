@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>テーブル詳細・会計 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="side-nav">
+        <div class="side-brand">
+          <img class="store-mark-small" src="../../frontend/public/mikazuki-mark.svg" alt="">
+          <span>三日月ハンバーガー</span>
+        </div>
+        <nav aria-label="店舗メニュー">
+          <a href="dashboard.html" aria-current="page">ダッシュボード</a>
+          <a href="orders.html">注文一覧</a>
+          <a href="menu.html">メニュー管理</a>
+          <a href="tables.html">テーブル管理</a>
+          <a href="stats.html">売上統計</a>
+          <a href="settings.html">設定</a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <a class="back-link" href="dashboard.html">← ダッシュボードに戻る</a>
+        <header class="admin-header">
+          <div class="session-title">
+            <h1>A-1</h1>
+            <span class="status-tag status-tag-checkout">会計待ち</span>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="outline-button">通知音を有効にする</button>
+            <button type="button" class="text-button">ログアウト</button>
+          </div>
+        </header>
+
+        <div class="session-body">
+          <section class="session-orders" aria-labelledby="orders-heading">
+            <div class="section-head">
+              <h2 id="orders-heading">注文明細</h2>
+              <span class="section-note">注文 3件（注文時刻順）。価格は税込です。</span>
+            </div>
+
+            <article class="session-order">
+              <h3><time>18:58</time>のご注文</h3>
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th scope="col">商品</th>
+                    <th scope="col" class="num">単価</th>
+                    <th scope="col" class="num">数量</th>
+                    <th scope="col" class="num">金額</th>
+                    <th scope="col"><span class="visually-hidden">操作</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="item-name">三日月バーガー</td>
+                    <td class="num">980円</td>
+                    <td class="num">2</td>
+                    <td class="num">1,960円</td>
+                    <td class="action"><a class="cancel-link" href="#cancel-dialog">取消</a></td>
+                  </tr>
+                  <tr>
+                    <td class="item-name">チーズバーガー</td>
+                    <td class="num">880円</td>
+                    <td class="num">1</td>
+                    <td class="num">880円</td>
+                    <td class="action"><a class="cancel-link" href="#cancel-dialog">取消</a></td>
+                  </tr>
+                  <tr>
+                    <td class="item-name">三日月ナゲット</td>
+                    <td class="num">480円</td>
+                    <td class="num">1</td>
+                    <td class="num">480円</td>
+                    <td class="action"><a class="cancel-link" href="#cancel-dialog">取消</a></td>
+                  </tr>
+                  <tr>
+                    <td class="item-name">コーラ</td>
+                    <td class="num">280円</td>
+                    <td class="num">2</td>
+                    <td class="num">560円</td>
+                    <td class="action"><a class="cancel-link" href="#cancel-dialog">取消</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="session-order">
+              <h3><time>19:42</time>のご注文</h3>
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th scope="col">商品</th>
+                    <th scope="col" class="num">単価</th>
+                    <th scope="col" class="num">数量</th>
+                    <th scope="col" class="num">金額</th>
+                    <th scope="col"><span class="visually-hidden">操作</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="item-name">三日月バーガー</td>
+                    <td class="num">980円</td>
+                    <td class="num">1</td>
+                    <td class="num">980円</td>
+                    <td class="action"><a class="cancel-link" href="#cancel-dialog">取消</a></td>
+                  </tr>
+                  <tr>
+                    <td class="item-name">ポテト</td>
+                    <td class="num">380円</td>
+                    <td class="num">1<small>（2点中1点取消）</small></td>
+                    <td class="num">380円</td>
+                    <td class="action"><a class="cancel-link" href="#cancel-dialog">取消</a></td>
+                  </tr>
+                  <tr class="is-cancelled">
+                    <td class="item-name">コーラ</td>
+                    <td class="num">280円</td>
+                    <td class="num">1</td>
+                    <td class="num">0円</td>
+                    <td class="action"><span class="cancelled-label">取消</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="session-order">
+              <h3><time>19:55</time>のご注文</h3>
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th scope="col">商品</th>
+                    <th scope="col" class="num">単価</th>
+                    <th scope="col" class="num">数量</th>
+                    <th scope="col" class="num">金額</th>
+                    <th scope="col"><span class="visually-hidden">操作</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="item-name">バニラソフト</td>
+                    <td class="num">360円</td>
+                    <td class="num">2</td>
+                    <td class="num">720円</td>
+                    <td class="action"><a class="cancel-link" href="#cancel-dialog">取消</a></td>
+                  </tr>
+                  <tr>
+                    <td class="item-name">三日月シェイク</td>
+                    <td class="num">520円</td>
+                    <td class="num">1</td>
+                    <td class="num">520円</td>
+                    <td class="action"><a class="cancel-link" href="#cancel-dialog">取消</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+          </section>
+
+          <aside class="checkout-panel" aria-labelledby="checkout-heading">
+            <h2 id="checkout-heading">会計</h2>
+            <dl class="session-info">
+              <div><dt>人数</dt><dd>4名</dd></div>
+              <div><dt>利用開始</dt><dd>18:53</dd></div>
+              <div><dt>経過</dt><dd>1時間12分</dd></div>
+            </dl>
+            <dl class="checkout-total">
+              <div class="total-line"><dt>税込合計</dt><dd>6,480円</dd></div>
+              <div class="tax-line"><dt>（内消費税 10%）</dt><dd>589円</dd></div>
+            </dl>
+            <div class="checkout-actions">
+              <a class="outline-button wide-button" href="#receipt-dialog">会計伝票を表示</a>
+              <a class="primary-button wide-button" href="#checkout-dialog">会計済みにする</a>
+            </div>
+            <div class="force-close-area">
+              <p>いたずら注文や操作ミスのときは、会計せずに利用を終了できます。</p>
+              <a class="danger-outline-button" href="#force-close-dialog">強制クローズ</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="cancel-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+      <div class="modal">
+        <h2 id="cancel-title">注文を取り消しますか？</h2>
+        <p class="modal-target">A-1　三日月バーガー × 2</p>
+        <label class="field" for="cancel-quantity">取り消す数量</label>
+        <div class="quantity-stepper">
+          <button type="button" aria-label="減らす">−</button>
+          <input id="cancel-quantity" type="number" value="1" min="1" max="2">
+          <button type="button" aria-label="増やす">＋</button>
+        </div>
+        <p class="modal-note">取り消した商品はテーブルの合計金額から除外されます。</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="danger-button" href="#">取り消す</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="receipt-dialog" role="dialog" aria-modal="true" aria-label="会計伝票">
+      <div class="receipt-modal">
+        <article class="receipt">
+          <header class="receipt-head">
+            <p class="receipt-store">三日月ハンバーガー</p>
+            <p class="receipt-kind">お会計伝票</p>
+          </header>
+
+          <dl class="receipt-meta">
+            <div><dt>テーブル</dt><dd>A-1</dd></div>
+            <div><dt>日時</dt><dd>2026/11/27 20:15</dd></div>
+            <div><dt>人数</dt><dd>4名</dd></div>
+          </dl>
+
+          <table class="receipt-items">
+            <tbody>
+              <tr>
+                <td>三日月バーガー<br><small>@980 × 3</small></td>
+                <td class="num">2,940</td>
+              </tr>
+              <tr>
+                <td>チーズバーガー<br><small>@880 × 1</small></td>
+                <td class="num">880</td>
+              </tr>
+              <tr>
+                <td>三日月ナゲット<br><small>@480 × 1</small></td>
+                <td class="num">480</td>
+              </tr>
+              <tr>
+                <td>ポテト<br><small>@380 × 1</small></td>
+                <td class="num">380</td>
+              </tr>
+              <tr>
+                <td>コーラ<br><small>@280 × 2</small></td>
+                <td class="num">560</td>
+              </tr>
+              <tr>
+                <td>バニラソフト<br><small>@360 × 2</small></td>
+                <td class="num">720</td>
+              </tr>
+              <tr>
+                <td>三日月シェイク<br><small>@520 × 1</small></td>
+                <td class="num">520</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <dl class="receipt-total">
+            <div class="receipt-total-line"><dt>合計（税込）</dt><dd>¥6,480</dd></div>
+            <div><dt>（内消費税 10%）</dt><dd>¥589</dd></div>
+          </dl>
+
+          <p class="receipt-foot">ご来店ありがとうございました</p>
+        </article>
+        <div class="modal-actions">
+          <a class="text-button" href="#">閉じる</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="modal">
+        <h2 id="checkout-title">会計済みにしますか？</h2>
+        <p class="modal-target">A-1　4名　税込合計 6,480円</p>
+        <p class="modal-note">レジでの精算が終わってから確定してください。利用が終了し、テーブルは空席に戻ります。</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="primary-button" href="session-closed.html">会計済みにする</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="force-close-dialog" role="dialog" aria-modal="true" aria-labelledby="force-close-title">
+      <div class="modal">
+        <h2 id="force-close-title">強制クローズしますか？</h2>
+        <p class="modal-target">A-1　4名　税込合計 6,480円</p>
+        <p class="modal-note">会計せずに利用を終了し、テーブルは空席に戻ります。この利用は売上統計に含まれません。</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="danger-button" href="#">強制クローズする</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

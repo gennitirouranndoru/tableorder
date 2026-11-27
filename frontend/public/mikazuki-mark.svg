@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <mask id="crescent">
+      <rect width="128" height="128" fill="#000"/>
+      <circle cx="54" cy="66" r="50" fill="#fff"/>
+      <circle cx="82" cy="44" r="40" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="54" cy="66" r="50" fill="#E0A11A" mask="url(#crescent)"/>
+  <path d="M50 84c0-18 13-32 32-32s32 14 32 32v2H50z" fill="#F0C48A"/>
+  <ellipse cx="64" cy="66" rx="1.8" ry="2.6" fill="#FFF8EE" transform="rotate(-18 64 66)"/>
+  <ellipse cx="78" cy="62" rx="1.8" ry="2.6" fill="#FFF8EE"/>
+  <ellipse cx="92" cy="66" rx="1.7" ry="2.4" fill="#FFF8EE" transform="rotate(16 92 66)"/>
+  <ellipse cx="82" cy="74" rx="1.6" ry="2.2" fill="#FFF8EE"/>
+  <rect x="52" y="84" width="60" height="6" rx="3" fill="#B42318"/>
+  <rect x="49" y="89" width="66" height="14" rx="7" fill="#6B3A22"/>
+  <path d="M50 102h64c-1 10-15 16-32 16s-31-6-32-16z" fill="#E4B07A"/>
+</svg>

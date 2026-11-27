@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>注文履歴 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="customer.css">
+  </head>
+  <body>
+    <main class="screen menu-screen orders-screen">
+      <header class="menu-header">
+        <div class="menu-heading">
+          <img class="store-mark store-mark-small" src="../../frontend/public/mikazuki-mark.svg" alt="">
+          <div>
+            <p class="store-name">三日月ハンバーガー</p>
+            <p class="table-name" id="table-label">テーブル A-1</p>
+          </div>
+        </div>
+      </header>
+
+      <h1 class="orders-title">注文履歴</h1>
+      <p class="price-note">価格は税込です。取消された商品は合計に含まれません。</p>
+      <p class="cart-empty" id="orders-empty" hidden>まだ注文がありません。</p>
+      <section class="order-list" id="order-list" aria-label="注文履歴"></section>
+
+      <div class="order-bar">
+        <p class="total-row">
+          <span>税込合計</span>
+          <strong id="total-amount">0円</strong>
+        </p>
+      </div>
+
+      <nav class="bottom-nav" aria-label="顧客メニュー">
+        <a href="menu.html" id="menu-link">メニュー</a>
+        <a href="cart.html" id="cart-link">カート<span class="cart-count" id="cart-count" hidden>0</span></a>
+        <a href="orders.html" id="orders-link" aria-current="page">注文履歴</a>
+        <button type="button" class="call-button" id="call-button">呼び出し</button>
+      </nav>
+
+      <p class="toast" id="toast" hidden></p>
+    </main>
+
+    <dialog class="sheet" id="call-dialog" aria-labelledby="call-dialog-title">
+      <h2 id="call-dialog-title">呼び出し</h2>
+      <div class="sheet-actions">
+        <button type="button" class="call-option" data-call-type="STAFF">店員呼び出し</button>
+        <button type="button" class="call-option" data-call-type="WATER">お水</button>
+        <button type="button" class="call-option" data-call-type="CHECKOUT">お会計</button>
+      </div>
+      <p class="call-message" id="call-message" role="status"></p>
+      <div class="sheet-actions">
+        <button type="button" class="secondary-button" id="call-close-button">閉じる</button>
+      </div>
+    </dialog>
+
+    <script src="orders.js"></script>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>テーブル詳細・会計 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="side-nav">
+        <div class="side-brand">
+          <img class="store-mark-small" src="../../frontend/public/mikazuki-mark.svg" alt="">
+          <span>三日月ハンバーガー</span>
+        </div>
+        <nav aria-label="店舗メニュー">
+          <a href="dashboard.html" aria-current="page">ダッシュボード</a>
+          <a href="orders.html">注文一覧</a>
+          <a href="menu.html">メニュー管理</a>
+          <a href="tables.html">テーブル管理</a>
+          <a href="stats.html">売上統計</a>
+          <a href="settings.html">設定</a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <a class="back-link" href="dashboard.html">← ダッシュボードに戻る</a>
+        <header class="admin-header">
+          <div class="session-title">
+            <h1>A-1</h1>
+            <span class="status-tag status-tag-checkout">会計待ち</span>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="outline-button">通知音を有効にする</button>
+            <button type="button" class="text-button">ログアウト</button>
+          </div>
+        </header>
+
+        <p class="closed-banner">この利用（17:20〜18:35）は<strong>会計済み</strong>です。</p>
+
+        <div class="session-body">
+          <section class="session-orders" aria-labelledby="orders-heading">
+            <div class="section-head">
+              <h2 id="orders-heading">注文明細</h2>
+              <span class="section-note">注文 1件（注文時刻順）。価格は税込です。</span>
+            </div>
+
+            <article class="session-order">
+              <h3><time>17:26</time>のご注文</h3>
+              <table class="detail-table">
+                <thead>
+                  <tr>
+                    <th scope="col">商品</th>
+                    <th scope="col" class="num">単価</th>
+                    <th scope="col" class="num">数量</th>
+                    <th scope="col" class="num">金額</th>
+                    <th scope="col"><span class="visually-hidden">操作</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="item-name">月見バーガー</td>
+                    <td class="num">900円</td>
+                    <td class="num">3</td>
+                    <td class="num">2,700円</td>
+                    <td class="action"></td>
+                  </tr>
+                  <tr>
+                    <td class="item-name">コーラ</td>
+                    <td class="num">280円</td>
+                    <td class="num">3</td>
+                    <td class="num">840円</td>
+                    <td class="action"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+          </section>
+
+          <aside class="checkout-panel" aria-labelledby="checkout-heading">
+            <h2 id="checkout-heading">会計</h2>
+            <dl class="session-info">
+              <div><dt>人数</dt><dd>3名</dd></div>
+              <div><dt>利用開始</dt><dd>17:20</dd></div>
+              <div><dt>終了</dt><dd>18:35（会計済み）</dd></div>
+            </dl>
+            <dl class="checkout-total">
+              <div class="total-line"><dt>税込合計</dt><dd>3,540円</dd></div>
+              <div class="tax-line"><dt>（内消費税 10%）</dt><dd>321円</dd></div>
+            </dl>
+            <div class="checkout-actions">
+              <button type="button" class="outline-button wide-button">会計伝票を表示</button>
+            </div>
+            <div class="reopen-area">
+              <button type="button" class="primary-button wide-button" disabled aria-describedby="reopen-reason">直前の利用を再開</button>
+              <p class="reopen-reason" id="reopen-reason">このテーブルでは新しい利用がすでに始まっているため、再開できません。</p>
+              <a class="back-link" href="session.html">現在の利用を開く →</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

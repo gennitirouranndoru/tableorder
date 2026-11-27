@@ -1,4 +1,5 @@
 const CART_KEY = "tableorder-prototype-cart";
+const ORDERS_KEY = "tableorder-prototype-orders";
 const CALL_KEY = "tableorder-prototype-calls";
 const CALL_INTERVAL_MS = 30 * 1000;
 const MAX_QUANTITY = 20;
@@ -64,6 +65,7 @@ document.querySelector("#place-order-button").addEventListener("click", () => {
     render();
     return;
   }
+  appendOrder(cart);
   sessionStorage.setItem(CART_KEY, "[]");
   confirmDialog.close();
   render();
@@ -119,6 +121,21 @@ function readCart() {
 
 function writeCart(cart) {
   sessionStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function appendOrder(cart) {
+  const stored = readJson(ORDERS_KEY, []);
+  const orders = Array.isArray(stored) ? stored : [];
+  orders.push({
+    orderedAt: new Date().toISOString(),
+    items: cart.map((item) => ({
+      dishName: item.name,
+      unitPrice: item.price,
+      quantity: item.quantity,
+      cancelledQuantity: 0,
+    })),
+  });
+  sessionStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
 }
 
 function changeQuantity(dishId, delta) {
