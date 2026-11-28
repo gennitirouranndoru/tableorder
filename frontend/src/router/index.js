@@ -1,0 +1,59 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import { useAdminAuthStore } from '../stores/adminAuth'
+
+// 画面のルートは技術設計書 6.2 に従い、実装時に追加する。
+// 各画面は遅延読み込みにし、顧客側に店舗側のコードを読み込ませない（技術設計書 6.1）。
+// 店舗側の画面のうち、ログインが必要なものは meta.requiresAdminAuth を付ける。
+const routes = [
+  {
+    // サイトのトップは店舗側に振り分ける（顧客は QR コードの /t/:tableToken から入る）
+    path: '/',
+    redirect: '/admin',
+  },
+  {
+    path: '/admin/login',
+    name: 'admin-login',
+    component: () => import('../views/admin/LoginView.vue'),
+  },
+  {
+    // ログイン後の店舗側の画面は共通レイアウトの中に表示する。meta.title はヘッダーの見出し
+    path: '/admin',
+    component: () => import('../components/admin/AdminLayout.vue'),
+    meta: { requiresAdminAuth: true },
+    children: [
+      {
+        path: '',
+        name: 'admin-dashboard',
+        component: () => import('../views/admin/DashboardView.vue'),
+        meta: { title: 'ダッシュボード' },
+      },
+    ],
+  },
+]
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes,
+})
+
+// 未ログインならログイン画面へ、ログイン済みでログイン画面を開いたらダッシュボードへ移動する
+router.beforeEach(async (to) => {
+  const needsAuth = to.meta.requiresAdminAuth === true
+  const isLoginPage = to.name === 'admin-login'
+  if (!needsAuth && !isLoginPage) {
+    return true
+  }
+
+  const adminAuthStore = useAdminAuthStore()
+  const loggedIn = await adminAuthStore.ensureChecked()
+
+  if (needsAuth && !loggedIn) {
+    return { name: 'admin-login', query: { redirect: to.fullPath } }
+  }
+  if (isLoginPage && loggedIn) {
+    return { name: 'admin-dashboard' }
+  }
+  return true
+})
+
+export default router

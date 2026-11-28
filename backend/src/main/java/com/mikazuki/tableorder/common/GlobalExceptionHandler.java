@@ -1,0 +1,60 @@
+package com.mikazuki.tableorder.common;
+
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+/**
+ * 例外を共通レスポンスに変換する（技術設計書 5.4）。
+ */
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+	private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+	@ExceptionHandler(BusinessException.class)
+	public ResponseEntity<ApiResponse<Object>> handleBusinessException(BusinessException e) {
+		ErrorCode errorCode = e.getErrorCode();
+		return ResponseEntity.status(errorCode.getStatus())
+				.body(ApiResponse.error(errorCode, e.getMessage(), e.getData()));
+	}
+
+	@ExceptionHandler(MethodArgumentNotValidException.class)
+	public ResponseEntity<ApiResponse<Object>> handleMethodArgumentNotValid(MethodArgumentNotValidException e) {
+		List<ValidationErrorData.FieldError> fields = e.getBindingResult().getFieldErrors().stream()
+				.map(error -> new ValidationErrorData.FieldError(error.getField(), error.getDefaultMessage()))
+				.toList();
+		return validationError(new ValidationErrorData(fields));
+	}
+
+	@ExceptionHandler(HttpMessageNotReadableException.class)
+	public ResponseEntity<ApiResponse<Object>> handleHttpMessageNotReadable(HttpMessageNotReadableException e) {
+		return validationError(ValidationErrorData.of("body", "リクエストの形式が正しくありません"));
+	}
+
+	@ExceptionHandler(NoResourceFoundException.class)
+	public ResponseEntity<ApiResponse<Object>> handleNoResourceFound(NoResourceFoundException e) {
+		return ResponseEntity.status(ErrorCode.NOT_FOUND.getStatus()).body(ApiResponse.error(ErrorCode.NOT_FOUND));
+	}
+
+	// 想定外の例外は詳細を返さず、ログにだけ出す
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<ApiResponse<Object>> handleException(Exception e) {
+		log.error("想定外のエラーが発生しました", e);
+		return ResponseEntity.status(ErrorCode.INTERNAL_ERROR.getStatus())
+				.body(ApiResponse.error(ErrorCode.INTERNAL_ERROR));
+	}
+
+	private ResponseEntity<ApiResponse<Object>> validationError(ValidationErrorData data) {
+		ErrorCode errorCode = ErrorCode.VALIDATION_ERROR;
+		return ResponseEntity.status(errorCode.getStatus())
+				.body(ApiResponse.error(errorCode, errorCode.getDefaultMessage(), data));
+	}
+}

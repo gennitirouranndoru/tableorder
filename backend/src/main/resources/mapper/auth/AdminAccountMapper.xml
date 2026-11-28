@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mikazuki.tableorder.auth.AdminAccountMapper">
+
+    <select id="selectForUpdate" resultType="com.mikazuki.tableorder.auth.AdminAccount">
+        SELECT id, password_hash, failed_login_count, locked_until, lock_count
+        FROM admin_account
+        WHERE id = 1
+        FOR UPDATE
+    </select>
+
+    <update id="updateLoginAttempt">
+        UPDATE admin_account
+        SET failed_login_count = #{failedLoginCount},
+            locked_until = #{lockedUntil},
+            lock_count = #{lockCount}
+        WHERE id = 1
+    </update>
+
+</mapper>

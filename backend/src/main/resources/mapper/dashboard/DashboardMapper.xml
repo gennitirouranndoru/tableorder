@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mikazuki.tableorder.dashboard.DashboardMapper">
+
+    <!--
+        OPEN の利用セッションは open_table_id（一意）で結合する。空席はセッションの列が NULL になる。
+        合計金額は確定済みの注文明細の有効数量から求める（技術設計書 7.5）。カートは含まない。
+        最後に終了したセッションは closed_at が最も新しいもの（終了済みは closed_at が必ず入る）。
+    -->
+    <select id="selectTables" resultType="com.mikazuki.tableorder.dashboard.DashboardTableRow">
+        SELECT t.id                 AS table_id,
+               t.name               AS table_name,
+               s.id                 AS session_id,
+               s.guest_count,
+               s.started_at,
+               s.checkout_requested,
+               COALESCE((SELECT SUM(oi.unit_price * (oi.quantity - oi.cancelled_quantity))
+                         FROM orders o
+                         JOIN order_items oi ON oi.order_id = o.id
+                         WHERE o.session_id = s.id), 0) AS total_amount,
+               (SELECT c.id
+                FROM table_sessions c
+                WHERE c.table_id = t.id
+                  AND c.closed_at IS NOT NULL
+                ORDER BY c.closed_at DESC, c.id DESC
+                LIMIT 1)            AS last_closed_session_id
+        FROM dining_tables t
+        LEFT JOIN table_sessions s ON s.open_table_id = t.id
+        WHERE t.deleted = FALSE
+        ORDER BY t.name, t.id
+    </select>
+
+    <select id="selectRecentCalls" resultType="com.mikazuki.tableorder.dashboard.RecentCallRow">
+        SELECT sc.id         AS call_id,
+               ts.table_id,
+               dt.name       AS table_name,
+               sc.session_id,
+               sc.call_type,
+               sc.called_at
+        FROM staff_calls sc
+        JOIN table_sessions ts ON ts.id = sc.session_id
+        JOIN dining_tables dt ON dt.id = ts.table_id
+        ORDER BY sc.called_at DESC, sc.id DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

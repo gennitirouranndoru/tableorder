@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>メニュー管理 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="side-nav">
+        <div class="side-brand">
+          <img class="store-mark-small" src="../../frontend/public/mikazuki-mark.svg" alt="">
+          <span>三日月ハンバーガー</span>
+        </div>
+        <nav aria-label="店舗メニュー">
+          <a href="dashboard.html">ダッシュボード</a>
+          <a href="orders.html">注文一覧</a>
+          <a href="menu.html" aria-current="page">メニュー管理</a>
+          <a href="tables.html">テーブル管理</a>
+          <a href="stats.html">売上統計</a>
+          <a href="settings.html">設定</a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <h1>メニュー管理</h1>
+          <div class="header-actions">
+            <button type="button" class="text-button">ログアウト</button>
+          </div>
+        </header>
+
+        <div class="menu-body">
+          <!-- カテゴリ -->
+          <section class="menu-panel category-panel" aria-labelledby="category-heading">
+            <div class="section-head">
+              <h2 id="category-heading">カテゴリ</h2>
+              <a class="outline-button" href="#category-add-dialog">＋ 追加</a>
+            </div>
+            <p class="section-note">上から順に、顧客側のメニューのタブに表示されます。</p>
+
+            <ol class="category-list">
+              <li class="is-selected">
+                <a class="category-name" href="#">
+                  <span>バーガー</span>
+                  <small>5品</small>
+                </a>
+                <div class="category-actions">
+                  <button type="button" class="icon-button" aria-label="上へ移動" disabled>↑</button>
+                  <button type="button" class="icon-button" aria-label="下へ移動">↓</button>
+                  <a class="mini-link" href="#category-rename-dialog">名前変更</a>
+                  <a class="mini-link is-danger" href="#category-delete-blocked">削除</a>
+                </div>
+              </li>
+              <li>
+                <a class="category-name" href="#">
+                  <span>サイド</span>
+                  <small>2品</small>
+                </a>
+                <div class="category-actions">
+                  <button type="button" class="icon-button" aria-label="上へ移動">↑</button>
+                  <button type="button" class="icon-button" aria-label="下へ移動">↓</button>
+                  <a class="mini-link" href="#category-rename-dialog">名前変更</a>
+                  <a class="mini-link is-danger" href="#category-delete-blocked">削除</a>
+                </div>
+              </li>
+              <li>
+                <a class="category-name" href="#">
+                  <span>ドリンク</span>
+                  <small>2品</small>
+                </a>
+                <div class="category-actions">
+                  <button type="button" class="icon-button" aria-label="上へ移動">↑</button>
+                  <button type="button" class="icon-button" aria-label="下へ移動">↓</button>
+                  <a class="mini-link" href="#category-rename-dialog">名前変更</a>
+                  <a class="mini-link is-danger" href="#category-delete-blocked">削除</a>
+                </div>
+              </li>
+              <li>
+                <a class="category-name" href="#">
+                  <span>デザート</span>
+                  <small>1品</small>
+                </a>
+                <div class="category-actions">
+                  <button type="button" class="icon-button" aria-label="上へ移動">↑</button>
+                  <button type="button" class="icon-button" aria-label="下へ移動">↓</button>
+                  <a class="mini-link" href="#category-rename-dialog">名前変更</a>
+                  <a class="mini-link is-danger" href="#category-delete-blocked">削除</a>
+                </div>
+              </li>
+              <li>
+                <a class="category-name" href="#">
+                  <span>期間限定</span>
+                  <small class="is-empty">0品</small>
+                </a>
+                <div class="category-actions">
+                  <button type="button" class="icon-button" aria-label="上へ移動">↑</button>
+                  <button type="button" class="icon-button" aria-label="下へ移動" disabled>↓</button>
+                  <a class="mini-link" href="#category-rename-dialog">名前変更</a>
+                  <a class="mini-link is-danger" href="#category-delete-dialog">削除</a>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- 商品 -->
+          <section class="menu-panel dish-panel" aria-labelledby="dish-heading">
+            <div class="section-head">
+              <h2 id="dish-heading">商品</h2>
+              <div class="dish-head-actions">
+                <label class="visually-hidden" for="dish-filter">カテゴリで絞り込む</label>
+                <select id="dish-filter" class="select-input">
+                  <option>すべてのカテゴリ</option>
+                  <option selected>バーガー</option>
+                  <option>サイド</option>
+                  <option>ドリンク</option>
+                  <option>デザート</option>
+                  <option>期間限定</option>
+                </select>
+                <a class="primary-button" href="#dish-add-dialog">＋ 商品を追加</a>
+              </div>
+            </div>
+            <p class="section-note">価格は税込です。「表示」「売り切れ」は 1 クリックで切り替わり、顧客側のメニューにすぐ反映されます。</p>
+
+            <table class="dish-table">
+              <thead>
+                <tr>
+                  <th class="col-order">表示順</th>
+                  <th class="col-thumb"><span class="visually-hidden">画像</span></th>
+                  <th>商品名</th>
+                  <th class="num">価格</th>
+                  <th class="col-switch">表示</th>
+                  <th class="col-switch">売り切れ</th>
+                  <th class="action"><span class="visually-hidden">操作</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-order">1</td>
+                  <td class="col-thumb"><span class="dish-thumb" style="--tone: #e0a11a"></span></td>
+                  <td>
+                    <strong class="item-name">三日月バーガー</strong>
+                    <p class="dish-desc">粗びきパティにチェダーチーズと三日月ソース。ピクルスとレタスを挟みました。</p>
+                  </td>
+                  <td class="num">¥980</td>
+                  <td class="col-switch">
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true">
+                      <span class="switch-track"></span><span class="switch-label">表示中</span>
+                    </button>
+                  </td>
+                  <td class="col-switch">
+                    <button type="button" class="switch switch-sold-out" role="switch" aria-checked="false">
+                      <span class="switch-track"></span><span class="switch-label">販売中</span>
+                    </button>
+                  </td>
+                  <td class="action">
+                    <a class="mini-link" href="#dish-edit-dialog">編集</a>
+                    <a class="mini-link is-danger" href="#dish-delete-dialog">削除</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="col-order">2</td>
+                  <td class="col-thumb"><span class="dish-thumb" style="--tone: #d9782d"></span></td>
+                  <td>
+                    <strong class="item-name">チーズバーガー</strong>
+                    <p class="dish-desc">とろけるチーズをパティの上に重ねた、定番の一品です。</p>
+                  </td>
+                  <td class="num">¥880</td>
+                  <td class="col-switch">
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true">
+                      <span class="switch-track"></span><span class="switch-label">表示中</span>
+                    </button>
+                  </td>
+                  <td class="col-switch">
+                    <button type="button" class="switch switch-sold-out" role="switch" aria-checked="false">
+                      <span class="switch-track"></span><span class="switch-label">販売中</span>
+                    </button>
+                  </td>
+                  <td class="action">
+                    <a class="mini-link" href="#dish-edit-dialog">編集</a>
+                    <a class="mini-link is-danger" href="#dish-delete-dialog">削除</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="col-order">3</td>
+                  <td class="col-thumb"><span class="dish-thumb" style="--tone: #8a4b24"></span></td>
+                  <td>
+                    <strong class="item-name">てりやきバーガー</strong>
+                    <p class="dish-desc">甘辛い照り焼きソースとオニオンを合わせました。</p>
+                  </td>
+                  <td class="num">¥920</td>
+                  <td class="col-switch">
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true">
+                      <span class="switch-track"></span><span class="switch-label">表示中</span>
+                    </button>
+                  </td>
+                  <td class="col-switch">
+                    <button type="button" class="switch switch-sold-out" role="switch" aria-checked="false">
+                      <span class="switch-track"></span><span class="switch-label">販売中</span>
+                    </button>
+                  </td>
+                  <td class="action">
+                    <a class="mini-link" href="#dish-edit-dialog">編集</a>
+                    <a class="mini-link is-danger" href="#dish-delete-dialog">削除</a>
+                  </td>
+                </tr>
+                <tr class="is-sold-out">
+                  <td class="col-order">4</td>
+                  <td class="col-thumb"><span class="dish-thumb" style="--tone: #e6c84a"></span></td>
+                  <td>
+                    <strong class="item-name">月見バーガー</strong>
+                    <p class="dish-desc">半熟卵をのせたバーガーです。</p>
+                  </td>
+                  <td class="num">¥900</td>
+                  <td class="col-switch">
+                    <button type="button" class="switch is-on" role="switch" aria-checked="true">
+                      <span class="switch-track"></span><span class="switch-label">表示中</span>
+                    </button>
+                  </td>
+                  <td class="col-switch">
+                    <button type="button" class="switch switch-sold-out is-on" role="switch" aria-checked="true">
+                      <span class="switch-track"></span><span class="switch-label">売り切れ</span>
+                    </button>
+                  </td>
+                  <td class="action">
+                    <a class="mini-link" href="#dish-edit-dialog">編集</a>
+                    <a class="mini-link is-danger" href="#dish-delete-dialog">削除</a>
+                  </td>
+                </tr>
+                <tr class="is-hidden-dish">
+                  <td class="col-order">5</td>
+                  <td class="col-thumb"><span class="dish-thumb is-no-image">画像なし</span></td>
+                  <td>
+                    <strong class="item-name">黒ごまバーガー</strong>
+                    <p class="dish-desc">黒ごまバンズの期間限定バーガーです。</p>
+                  </td>
+                  <td class="num">¥1,080</td>
+                  <td class="col-switch">
+                    <button type="button" class="switch" role="switch" aria-checked="false">
+                      <span class="switch-track"></span><span class="switch-label">非表示</span>
+                    </button>
+                  </td>
+                  <td class="col-switch">
+                    <button type="button" class="switch switch-sold-out" role="switch" aria-checked="false">
+                      <span class="switch-track"></span><span class="switch-label">販売中</span>
+                    </button>
+                  </td>
+                  <td class="action">
+                    <a class="mini-link" href="#dish-edit-dialog">編集</a>
+                    <a class="mini-link is-danger" href="#dish-delete-dialog">削除</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- カテゴリを追加する -->
+    <div class="modal-backdrop" id="category-add-dialog" role="dialog" aria-modal="true" aria-labelledby="category-add-title">
+      <div class="modal">
+        <h2 id="category-add-title">カテゴリを追加</h2>
+        <p class="modal-note modal-lead">追加したカテゴリは一覧の最後に並びます。</p>
+        <label class="field" for="category-add-name">カテゴリ名</label>
+        <input id="category-add-name" class="text-input" type="text" maxlength="30" placeholder="例：セット">
+        <p class="field-help">30 文字以内</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="primary-button" href="#">追加する</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- カテゴリの名前を変更する -->
+    <div class="modal-backdrop" id="category-rename-dialog" role="dialog" aria-modal="true" aria-labelledby="category-rename-title">
+      <div class="modal">
+        <h2 id="category-rename-title">カテゴリ名を変更</h2>
+        <p class="modal-note modal-lead">表示順は変わりません。</p>
+        <label class="field" for="category-rename-name">カテゴリ名</label>
+        <input id="category-rename-name" class="text-input" type="text" maxlength="30" value="バーガー">
+        <p class="field-help">30 文字以内</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="primary-button" href="#">保存する</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 商品が無いカテゴリを削除する -->
+    <div class="modal-backdrop" id="category-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="category-delete-title">
+      <div class="modal">
+        <h2 id="category-delete-title">カテゴリを削除しますか？</h2>
+        <p class="modal-target">期間限定</p>
+        <p class="modal-note">削除すると元に戻せません。</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="danger-button" href="#">削除する</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 商品が紐づくカテゴリは削除できない -->
+    <div class="modal-backdrop" id="category-delete-blocked" role="dialog" aria-modal="true" aria-labelledby="category-blocked-title">
+      <div class="modal">
+        <h2 id="category-blocked-title">このカテゴリは削除できません</h2>
+        <p class="modal-target">バーガー</p>
+        <p class="form-error">商品が 5 品登録されています。商品を別のカテゴリに移すか削除してから、もう一度お試しください。</p>
+        <div class="modal-actions">
+          <a class="primary-button" href="#">閉じる</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 商品を編集する -->
+    <div class="modal-backdrop" id="dish-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="dish-edit-title">
+      <div class="modal modal-wide">
+        <h2 id="dish-edit-title">商品を編集</h2>
+        <div class="dish-form">
+          <div class="dish-form-image">
+            <span class="field">画像</span>
+            <span class="dish-preview" style="--tone: #e0a11a"></span>
+            <div class="image-actions">
+              <button type="button" class="outline-button">画像を変更</button>
+              <button type="button" class="text-button">画像を外す</button>
+            </div>
+            <p class="field-help">JPEG・PNG・WebP、2MB 以下</p>
+          </div>
+          <div class="dish-form-fields">
+            <div class="form-row">
+              <label class="field" for="edit-name">商品名 <span class="required">必須</span></label>
+              <input id="edit-name" class="text-input" type="text" maxlength="50" value="三日月バーガー">
+            </div>
+            <div class="form-grid">
+              <div class="form-row">
+                <label class="field" for="edit-category">カテゴリ <span class="required">必須</span></label>
+                <select id="edit-category" class="select-input">
+                  <option selected>バーガー</option>
+                  <option>サイド</option>
+                  <option>ドリンク</option>
+                  <option>デザート</option>
+                  <option>期間限定</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label class="field" for="edit-price">税込価格 <span class="required">必須</span></label>
+                <div class="price-input">
+                  <span>¥</span>
+                  <input id="edit-price" class="text-input" type="number" min="0" max="999999" value="980">
+                </div>
+              </div>
+              <div class="form-row">
+                <label class="field" for="edit-sort">表示順</label>
+                <input id="edit-sort" class="text-input" type="number" min="0" value="1">
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="field" for="edit-description">説明</label>
+              <textarea id="edit-description" class="text-input" rows="3">粗びきパティにチェダーチーズと三日月ソース。ピクルスとレタスを挟みました。</textarea>
+            </div>
+            <p class="modal-note">価格を変更しても、確定済みの注文の金額は変わりません。</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="primary-button" href="#">保存する</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 商品を追加する（入力エラーの状態） -->
+    <div class="modal-backdrop" id="dish-add-dialog" role="dialog" aria-modal="true" aria-labelledby="dish-add-title">
+      <div class="modal modal-wide">
+        <h2 id="dish-add-title">商品を追加</h2>
+        <p class="form-error form-error-box">入力内容を確認してください。</p>
+        <div class="dish-form">
+          <div class="dish-form-image">
+            <span class="field">画像</span>
+            <span class="dish-preview is-no-image">画像なし</span>
+            <div class="image-actions">
+              <button type="button" class="outline-button">画像を選択</button>
+            </div>
+            <p class="field-help">JPEG・PNG・WebP、2MB 以下</p>
+          </div>
+          <div class="dish-form-fields">
+            <div class="form-row has-error">
+              <label class="field" for="add-name">商品名 <span class="required">必須</span></label>
+              <input id="add-name" class="text-input" type="text" maxlength="50" value="" aria-invalid="true" aria-describedby="add-name-error">
+              <p class="field-error" id="add-name-error">商品名を入力してください。</p>
+            </div>
+            <div class="form-grid">
+              <div class="form-row">
+                <label class="field" for="add-category">カテゴリ <span class="required">必須</span></label>
+                <select id="add-category" class="select-input">
+                  <option selected>バーガー</option>
+                  <option>サイド</option>
+                  <option>ドリンク</option>
+                  <option>デザート</option>
+                  <option>期間限定</option>
+                </select>
+              </div>
+              <div class="form-row has-error">
+                <label class="field" for="add-price">税込価格 <span class="required">必須</span></label>
+                <div class="price-input">
+                  <span>¥</span>
+                  <input id="add-price" class="text-input" type="number" min="0" max="999999" value="-100" aria-invalid="true" aria-describedby="add-price-error">
+                </div>
+                <p class="field-error" id="add-price-error">0 以上の整数を入力してください。</p>
+              </div>
+              <div class="form-row">
+                <label class="field" for="add-sort">表示順</label>
+                <input id="add-sort" class="text-input" type="number" min="0" placeholder="最後">
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="field" for="add-description">説明</label>
+              <textarea id="add-description" class="text-input" rows="3"></textarea>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" checked>
+              追加後すぐに顧客側のメニューに表示する
+            </label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="primary-button" href="#">追加する</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 商品を削除する -->
+    <div class="modal-backdrop" id="dish-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="dish-delete-title">
+      <div class="modal">
+        <h2 id="dish-delete-title">商品を削除しますか？</h2>
+        <p class="modal-target">三日月バーガー　¥980</p>
+        <p class="modal-note">顧客側のメニューから消えます。過去の注文履歴と売上統計には商品名が残ります。</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="danger-button" href="#">削除する</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

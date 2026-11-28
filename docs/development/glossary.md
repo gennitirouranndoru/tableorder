@@ -33,6 +33,8 @@
 | 新しいパスワード | `newPassword` | — | 文字数の下限は US-11。バイト上限は技術設計書 8.1 |
 | ログイン失敗回数 | `failedLoginCount` | `failed_login_count` | 連続失敗回数。成功時に 0 に戻す |
 | ロック期限 | `lockedUntil` | `locked_until` | この日時までログインできない |
+| ロック回数 | `lockCount` | `lock_count` | 最後にログインに成功してからロックした回数。ロック時間（15 分 × 2^(回数 − 1)、最長 24 時間）の計算に使う。成功時に 0 に戻す |
+| ログイン日時 | `loggedInAt` | — | ログインに成功した日時。HTTP セッションに保存し、ログインの有効期限（US-10）の判定に使う |
 | 顧客 | `customer` | — | 来店客。ログインしない。API パスの接頭辞 `/api/customer` に使う |
 
 ## 2. テーブルと利用セッション
@@ -97,7 +99,7 @@ JSON のフィールド名は `displayStatus` とする。
 | 表示順 | `sortOrder` | `sort_order` | 昇順に表示する |
 | 表示／非表示 | `visible` | `visible` | `false` のとき顧客側に表示しない |
 | 売り切れ | `soldOut` | `sold_out` | `true` のときカートに追加できない |
-| 論理削除 | `deleted` | `deleted` | 商品・テーブルの削除に使う |
+| 論理削除 | `deleted` | `deleted` | カテゴリ・商品・テーブルの削除に使う |
 
 ## 4. カートと注文
 

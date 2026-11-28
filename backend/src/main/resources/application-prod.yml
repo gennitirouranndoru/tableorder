@@ -1,0 +1,14 @@
+# 本番用の設定。接続情報は環境変数で渡す（値は Systems Manager パラメータストアで管理する）。
+# デモ用データ（db/demo）は読み込まない。
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+server:
+  servlet:
+    session:
+      cookie:
+        # 本番は HTTPS のみで Cookie を送る（技術設計書 8.1）
+        secure: true

@@ -1,0 +1,34 @@
+package com.mikazuki.tableorder.common;
+
+import org.springframework.http.HttpStatus;
+
+/**
+ * エラーコードと HTTP ステータス、既定のメッセージ（技術設計書 9.2）。
+ * 機能を実装するときに、その機能で使うコードを追加する。
+ */
+public enum ErrorCode {
+
+	VALIDATION_ERROR(HttpStatus.BAD_REQUEST, "入力内容を確認してください"),
+	UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "ログインしてください"),
+	INVALID_PASSWORD(HttpStatus.UNAUTHORIZED, "パスワードが正しくありません"),
+	FORBIDDEN(HttpStatus.FORBIDDEN, "この操作は許可されていません"),
+	NOT_FOUND(HttpStatus.NOT_FOUND, "対象のデータが見つかりません"),
+	LOGIN_LOCKED(HttpStatus.TOO_MANY_REQUESTS, "ログインの失敗が続いたため、しばらくログインできません"),
+	INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "サーバーでエラーが発生しました。時間をおいて再度お試しください");
+
+	private final HttpStatus status;
+	private final String defaultMessage;
+
+	ErrorCode(HttpStatus status, String defaultMessage) {
+		this.status = status;
+		this.defaultMessage = defaultMessage;
+	}
+
+	public HttpStatus getStatus() {
+		return status;
+	}
+
+	public String getDefaultMessage() {
+		return defaultMessage;
+	}
+}

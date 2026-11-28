@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>テーブル管理 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="side-nav">
+        <div class="side-brand">
+          <img class="store-mark-small" src="../../frontend/public/mikazuki-mark.svg" alt="">
+          <span>三日月ハンバーガー</span>
+        </div>
+        <nav aria-label="店舗メニュー">
+          <a href="dashboard.html">ダッシュボード</a>
+          <a href="orders.html">注文一覧</a>
+          <a href="menu.html">メニュー管理</a>
+          <a href="tables.html" aria-current="page">テーブル管理</a>
+          <a href="stats.html">売上統計</a>
+          <a href="settings.html">設定</a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <h1>テーブル管理</h1>
+          <div class="header-actions">
+            <button type="button" class="text-button">ログアウト</button>
+          </div>
+        </header>
+
+        <section class="menu-panel" aria-labelledby="table-heading">
+          <div class="section-head">
+            <h2 id="table-heading">テーブル（8 卓）</h2>
+            <div class="dish-head-actions">
+              <a class="outline-button" href="tables-print.html">全テーブルを印刷</a>
+              <a class="primary-button" href="#table-add-dialog">＋ テーブルを追加</a>
+            </div>
+          </div>
+          <p class="section-note">テーブル名の順に表示します。利用中・会計待ちのテーブルは削除できません。</p>
+
+          <table class="dining-table-list">
+            <thead>
+              <tr>
+                <th>テーブル名</th>
+                <th>状態</th>
+                <th>QR コードのパス</th>
+                <th class="action"><span class="visually-hidden">操作</span></th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td><strong class="item-name">A-1</strong></td>
+                  <td><span class="status-tag status-tag-checkout">会計待ち</span></td>
+                  <td><code class="entry-path">/t/d0u29UKTUMaXtcVDBnAgY8</code></td>
+                  <td class="action">
+                    <a class="mini-link" href="#qr-dialog">QR コード</a>
+                    <a class="mini-link" href="#table-rename-dialog">名前変更</a>
+                    <a class="mini-link is-danger" href="#table-delete-blocked">削除</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong class="item-name">A-2</strong></td>
+                  <td><span class="status-tag status-tag-in-use">利用中</span></td>
+                  <td><code class="entry-path">/t/XxUqH3ilYomQ4bf5OyKJTs</code></td>
+                  <td class="action">
+                    <a class="mini-link" href="#qr-dialog">QR コード</a>
+                    <a class="mini-link" href="#table-rename-dialog">名前変更</a>
+                    <a class="mini-link is-danger" href="#table-delete-blocked">削除</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong class="item-name">A-3</strong></td>
+                  <td><span class="status-tag status-tag-vacant">空席</span></td>
+                  <td><code class="entry-path">/t/rkFl0W5DaaNhOxmiGMLgRF</code></td>
+                  <td class="action">
+                    <a class="mini-link" href="#qr-dialog">QR コード</a>
+                    <a class="mini-link" href="#table-rename-dialog">名前変更</a>
+                    <a class="mini-link is-danger" href="#table-delete-dialog">削除</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong class="item-name">A-4</strong></td>
+                  <td><span class="status-tag status-tag-in-use">利用中</span></td>
+                  <td><code class="entry-path">/t/t2bRszDUqkaC0LEz5ZjAqB</code></td>
+                  <td class="action">
+                    <a class="mini-link" href="#qr-dialog">QR コード</a>
+                    <a class="mini-link" href="#table-rename-dialog">名前変更</a>
+                    <a class="mini-link is-danger" href="#table-delete-blocked">削除</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong class="item-name">A-5</strong></td>
+                  <td><span class="status-tag status-tag-vacant">空席</span></td>
+                  <td><code class="entry-path">/t/FkvGBeYO2jCTQuioV6irEx</code></td>
+                  <td class="action">
+                    <a class="mini-link" href="#qr-dialog">QR コード</a>
+                    <a class="mini-link" href="#table-rename-dialog">名前変更</a>
+                    <a class="mini-link is-danger" href="#table-delete-dialog">削除</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong class="item-name">A-6</strong></td>
+                  <td><span class="status-tag status-tag-checkout">会計待ち</span></td>
+                  <td><code class="entry-path">/t/0KajC8eLcVKIxvyqBn88PD</code></td>
+                  <td class="action">
+                    <a class="mini-link" href="#qr-dialog">QR コード</a>
+                    <a class="mini-link" href="#table-rename-dialog">名前変更</a>
+                    <a class="mini-link is-danger" href="#table-delete-blocked">削除</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong class="item-name">カウンター 1</strong></td>
+                  <td><span class="status-tag status-tag-in-use">利用中</span></td>
+                  <td><code class="entry-path">/t/QnKY4NajYpVV3qZMJCja8E</code></td>
+                  <td class="action">
+                    <a class="mini-link" href="#qr-dialog">QR コード</a>
+                    <a class="mini-link" href="#table-rename-dialog">名前変更</a>
+                    <a class="mini-link is-danger" href="#table-delete-blocked">削除</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong class="item-name">カウンター 2</strong></td>
+                  <td><span class="status-tag status-tag-vacant">空席</span></td>
+                  <td><code class="entry-path">/t/RLMImcFWGrHYWQtzRXTdBw</code></td>
+                  <td class="action">
+                    <a class="mini-link" href="#qr-dialog">QR コード</a>
+                    <a class="mini-link" href="#table-rename-dialog">名前変更</a>
+                    <a class="mini-link is-danger" href="#table-delete-dialog">削除</a>
+                  </td>
+                </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <!-- テーブルを追加する（同名エラーの状態） -->
+    <div class="modal-backdrop" id="table-add-dialog" role="dialog" aria-modal="true" aria-labelledby="table-add-title">
+      <div class="modal">
+        <h2 id="table-add-title">テーブルを追加</h2>
+        <p class="modal-note modal-lead">追加すると QR コードが発行され、ダッシュボードに空席として表示されます。</p>
+        <div class="form-row has-error">
+          <label class="field" for="table-add-name">テーブル名</label>
+          <input id="table-add-name" class="text-input" type="text" maxlength="30" value="A-3" aria-invalid="true" aria-describedby="table-add-error">
+          <p class="field-error" id="table-add-error">同じ名前のテーブルがすでにあります</p>
+        </div>
+        <p class="field-help">30 文字以内（例：A-7、カウンター 3）</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="primary-button" href="#">追加する</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- テーブル名を変更する -->
+    <div class="modal-backdrop" id="table-rename-dialog" role="dialog" aria-modal="true" aria-labelledby="table-rename-title">
+      <div class="modal">
+        <h2 id="table-rename-title">テーブル名を変更</h2>
+        <p class="modal-note modal-lead">QR コードは変わりません。印刷済みの QR コードはそのまま使えます。</p>
+        <label class="field" for="table-rename-name">テーブル名</label>
+        <input id="table-rename-name" class="text-input" type="text" maxlength="30" value="A-3">
+        <p class="field-help">30 文字以内</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="primary-button" href="#">保存する</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 空席のテーブルを削除する -->
+    <div class="modal-backdrop" id="table-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="table-delete-title">
+      <div class="modal">
+        <h2 id="table-delete-title">テーブルを削除しますか？</h2>
+        <p class="modal-target">A-3</p>
+        <p class="modal-note">このテーブルの QR コードは使えなくなります。過去の売上統計には影響しません。</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#">キャンセル</a>
+          <a class="danger-button" href="#">削除する</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 利用中のテーブルは削除できない -->
+    <div class="modal-backdrop" id="table-delete-blocked" role="dialog" aria-modal="true" aria-labelledby="table-blocked-title">
+      <div class="modal">
+        <h2 id="table-blocked-title">このテーブルは削除できません</h2>
+        <p class="modal-target">A-2</p>
+        <p class="form-error">利用中のため削除できません。会計または強制クローズで利用を終了してから、もう一度お試しください。</p>
+        <div class="modal-actions">
+          <a class="primary-button" href="#">閉じる</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR コード -->
+    <div class="modal-backdrop" id="qr-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+      <div class="modal qr-modal">
+        <h2 id="qr-title">QR コード</h2>
+        <div class="qr-card">
+          <img class="qr-image" src="qr-sample.svg" alt="テーブル A-3 の QR コード">
+          <p class="qr-table-name">A-3</p>
+        </div>
+        <p class="qr-url"><code>https://d3example.cloudfront.net/t/rkFl0W5DaaNhOxmiGMLgRF</code></p>
+        <div class="modal-actions qr-actions">
+          <a class="danger-outline-button" href="#qr-regenerate-dialog">QR コードを再発行</a>
+          <span class="qr-actions-right">
+            <a class="text-button" href="#">閉じる</a>
+            <a class="primary-button" href="tables-print.html">印刷</a>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR コードを再発行する -->
+    <div class="modal-backdrop" id="qr-regenerate-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-regenerate-title">
+      <div class="modal">
+        <h2 id="qr-regenerate-title">QR コードを再発行しますか？</h2>
+        <p class="modal-target">A-3</p>
+        <p class="form-error">いまテーブルに置いている QR コードは使えなくなります。再発行後に新しい QR コードを印刷して差し替えてください。</p>
+        <p class="modal-note">QR コードが撮影・拡散された疑いがあるときに使います。</p>
+        <div class="modal-actions">
+          <a class="text-button" href="#qr-dialog">キャンセル</a>
+          <a class="danger-button" href="#qr-dialog">再発行する</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

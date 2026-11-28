@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QR コードの印刷 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body class="print-preview-page">
+    <!-- 全テーブル印刷の出力イメージ（A4 縦、1 ページ 6 枚） -->
+    <div class="print-toolbar">
+      <a class="back-link" href="tables.html">← テーブル管理に戻る</a>
+      <p>印刷される内容のイメージです。QR コードとテーブル名だけを出力します。</p>
+    </div>
+    <div class="print-sheets">
+      <section class="print-sheet" aria-label="1 ページ目">
+        <article class="qr-card">
+          <img class="qr-image" src="qr-sample.svg" alt="テーブル A-1 の QR コード">
+          <p class="qr-table-name">A-1</p>
+        </article>
+        <article class="qr-card">
+          <img class="qr-image" src="qr-sample.svg" alt="テーブル A-2 の QR コード">
+          <p class="qr-table-name">A-2</p>
+        </article>
+        <article class="qr-card">
+          <img class="qr-image" src="qr-sample.svg" alt="テーブル A-3 の QR コード">
+          <p class="qr-table-name">A-3</p>
+        </article>
+        <article class="qr-card">
+          <img class="qr-image" src="qr-sample.svg" alt="テーブル A-4 の QR コード">
+          <p class="qr-table-name">A-4</p>
+        </article>
+        <article class="qr-card">
+          <img class="qr-image" src="qr-sample.svg" alt="テーブル A-5 の QR コード">
+          <p class="qr-table-name">A-5</p>
+        </article>
+        <article class="qr-card">
+          <img class="qr-image" src="qr-sample.svg" alt="テーブル A-6 の QR コード">
+          <p class="qr-table-name">A-6</p>
+        </article>
+      </section>
+      <section class="print-sheet" aria-label="2 ページ目">
+        <article class="qr-card">
+          <img class="qr-image" src="qr-sample.svg" alt="テーブル カウンター 1 の QR コード">
+          <p class="qr-table-name">カウンター 1</p>
+        </article>
+        <article class="qr-card">
+          <img class="qr-image" src="qr-sample.svg" alt="テーブル カウンター 2 の QR コード">
+          <p class="qr-table-name">カウンター 2</p>
+        </article>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>設定 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="side-nav">
+        <div class="side-brand">
+          <img class="store-mark-small" src="../../frontend/public/mikazuki-mark.svg" alt="">
+          <span>三日月ハンバーガー</span>
+        </div>
+        <nav aria-label="店舗メニュー">
+          <a href="dashboard.html">ダッシュボード</a>
+          <a href="orders.html">注文一覧</a>
+          <a href="menu.html">メニュー管理</a>
+          <a href="tables.html">テーブル管理</a>
+          <a href="stats.html">売上統計</a>
+          <a href="settings.html" aria-current="page">設定</a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <h1>設定</h1>
+          <div class="header-actions">
+            <button type="button" class="text-button">ログアウト</button>
+          </div>
+        </header>
+
+        <!-- 変更が完了した -->
+        <p class="success-box settings-banner" role="status">パスワードを変更しました。次回のログインから新しいパスワードを使ってください。</p>
+        <section class="menu-panel settings-panel" aria-labelledby="password-heading">
+          <div class="section-head">
+            <h2 id="password-heading">パスワード変更</h2>
+          </div>
+          <p class="section-note">店舗の管理画面にログインするためのパスワードです。初期パスワードのまま運用しないでください。</p>
+          <form class="password-form" action="#" method="post">
+            <div class="form-row">
+              <label class="field" for="current-password">現在のパスワード</label>
+              <input id="current-password" class="text-input" type="password" autocomplete="current-password" value="">
+            </div>
+            <div class="form-row">
+              <label class="field" for="new-password">新しいパスワード</label>
+              <input id="new-password" class="text-input" type="password" autocomplete="new-password" value="">
+              <p class="field-help">8 文字以上</p>
+            </div>
+            <div class="form-row">
+              <label class="field" for="confirm-password">新しいパスワード（確認用）</label>
+              <input id="confirm-password" class="text-input" type="password" autocomplete="new-password" value="">
+            </div>
+            <div class="form-actions">
+              <button type="button" class="primary-button">変更する</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

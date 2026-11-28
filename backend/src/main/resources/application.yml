@@ -1,0 +1,32 @@
+# 全環境共通の設定。環境ごとの値は application-local.yml、application-prod.yml に書き、
+# 起動時にプロファイル（local / prod）を指定する。
+spring:
+  application:
+    name: tableorder
+  jackson:
+    time-zone: Asia/Tokyo
+  flyway:
+    locations: classpath:db/migration
+  autoconfigure:
+    # 管理者は DB の admin_account で認証するため、Spring Boot が作る仮のユーザーは使わない
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+
+server:
+  servlet:
+    session:
+      # ログインの有効期限（12 時間）は AdminLoginExpirationFilter でログイン日時から判定する。
+      # 無操作でそれより先に切れないよう、セッションタイムアウトも同じ長さにする（技術設計書 8.1）
+      timeout: 12h
+      cookie:
+        http-only: true
+        same-site: lax
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    # DB のスネークケースを Java のキャメルケースに変換する（技術設計書 5.3）
+    map-underscore-to-camel-case: true
+
+app:
+  # 店舗ごとに変わる値（技術設計書 5.1）
+  store-name: 三日月ハンバーガー

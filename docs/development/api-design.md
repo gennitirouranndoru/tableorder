@@ -686,7 +686,7 @@
 
 `GET /categories`　F-S-09
 
-`sortOrder` の昇順。`data`：
+論理削除は返さない。`sortOrder` の昇順。`data`：
 
 | 名前 | 型 | 説明 |
 | --- | --- | --- |
@@ -725,7 +725,7 @@
 | --- | --- | --- | --- | --- |
 | categoryId | path | integer | はい | |
 
-`data` は `null`。`message` は `削除しました`。失敗：`NOT_FOUND`、`CATEGORY_HAS_DISHES`
+論理削除。`data` は `null`。`message` は `削除しました`。失敗：`NOT_FOUND`、`CATEGORY_HAS_DISHES`
 
 ### 5.16 カテゴリの表示順を一括更新する
 

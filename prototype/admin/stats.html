@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>売上統計 | 三日月ハンバーガー</title>
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="side-nav">
+        <div class="side-brand">
+          <img class="store-mark-small" src="../../frontend/public/mikazuki-mark.svg" alt="">
+          <span>三日月ハンバーガー</span>
+        </div>
+        <nav aria-label="店舗メニュー">
+          <a href="dashboard.html">ダッシュボード</a>
+          <a href="orders.html">注文一覧</a>
+          <a href="menu.html">メニュー管理</a>
+          <a href="tables.html">テーブル管理</a>
+          <a href="stats.html" aria-current="page">売上統計</a>
+          <a href="settings.html">設定</a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <h1>売上統計</h1>
+          <div class="header-actions">
+            <button type="button" class="text-button">ログアウト</button>
+          </div>
+        </header>
+
+        <!-- 期間の指定 -->
+        <div class="period-bar">
+          <div class="period-tabs" role="group" aria-label="期間">
+            <button type="button">今日</button>
+            <button type="button">今週</button>
+            <button type="button" aria-pressed="true">今月</button>
+            <button type="button">任意の期間</button>
+          </div>
+          <div class="period-range">
+            <label class="visually-hidden" for="period-from">開始日</label>
+            <input id="period-from" class="text-input" type="date" value="2026-11-01" disabled>
+            <span>〜</span>
+            <label class="visually-hidden" for="period-to">終了日</label>
+            <input id="period-to" class="text-input" type="date" value="2026-11-28" disabled>
+          </div>
+          <p class="period-note">会計済みの利用のみ集計します（強制クローズ・取消分は含みません）。価格は税込です。</p>
+        </div>
+
+        <!-- 合計 -->
+        <section class="stat-tiles" aria-label="売上の合計">
+          <div class="stat-tile">
+            <p class="stat-label">売上合計</p>
+            <p class="stat-value">¥1,555,200</p>
+          </div>
+          <div class="stat-tile">
+            <p class="stat-label">組数</p>
+            <p class="stat-value">436<small>組</small></p>
+          </div>
+          <div class="stat-tile">
+            <p class="stat-label">客数</p>
+            <p class="stat-value">1,052<small>人</small></p>
+          </div>
+          <div class="stat-tile">
+            <p class="stat-label">客単価</p>
+            <p class="stat-value">¥1,478</p>
+            <p class="stat-sub">売上合計 ÷ 客数（1 円未満切り捨て）</p>
+          </div>
+        </section>
+
+        <!-- 時間帯別売上 -->
+        <section class="menu-panel stats-panel" aria-labelledby="hourly-heading">
+          <div class="section-head">
+            <h2 id="hourly-heading">時間帯別売上</h2>
+            <p class="section-note">会計した時刻で集計。最も多いのは 19時台</p>
+          </div>
+          <svg class="hourly-chart" viewBox="0 0 960 280" role="img" aria-label="時間帯別売上の棒グラフ。最も多いのは 19時台の ¥248,832"><line class="grid" x1="64" x2="948" y1="248.0" y2="248.0"/><text class="tick" x="54" y="252.0" text-anchor="end">0</text><line class="grid" x1="64" x2="948" y1="170.7" y2="170.7"/><text class="tick" x="54" y="174.7" text-anchor="end">10万</text><line class="grid" x1="64" x2="948" y1="93.3" y2="93.3"/><text class="tick" x="54" y="97.3" text-anchor="end">20万</text><line class="grid" x1="64" x2="948" y1="16.0" y2="16.0"/><text class="tick" x="54" y="20.0" text-anchor="end">30万</text><text class="tick" x="82.4" y="270" text-anchor="middle">0時</text><text class="tick" x="192.9" y="270" text-anchor="middle">3時</text><text class="tick" x="303.4" y="270" text-anchor="middle">6時</text><text class="tick" x="413.9" y="270" text-anchor="middle">9時</text><g class="bar-hit"><title>11時台　¥46,656（13組）</title><rect class="hit" x="469.2" y="16" width="36.8" height="232"/><path class="bar" d="M470.2 248.0V215.9Q470.2 211.9 474.2 211.9H501.0Q505.0 211.9 505.0 215.9V248.0Z"/></g><g class="bar-hit"><title>12時台　¥217,728（61組）</title><rect class="hit" x="506.0" y="16" width="36.8" height="232"/><path class="bar" d="M507.0 248.0V83.6Q507.0 79.6 511.0 79.6H537.8Q541.8 79.6 541.8 83.6V248.0Z"/></g><text class="tick" x="524.4" y="270" text-anchor="middle">12時</text><g class="bar-hit"><title>13時台　¥186,624（52組）</title><rect class="hit" x="542.8" y="16" width="36.8" height="232"/><path class="bar" d="M543.8 248.0V107.7Q543.8 103.7 547.8 103.7H574.7Q578.7 103.7 578.7 107.7V248.0Z"/></g><g class="bar-hit"><title>14時台　¥77,760（22組）</title><rect class="hit" x="579.7" y="16" width="36.8" height="232"/><path class="bar" d="M580.7 248.0V191.9Q580.7 187.9 584.7 187.9H611.5Q615.5 187.9 615.5 191.9V248.0Z"/></g><g class="bar-hit"><title>15時台　¥46,656（13組）</title><rect class="hit" x="616.5" y="16" width="36.8" height="232"/><path class="bar" d="M617.5 248.0V215.9Q617.5 211.9 621.5 211.9H648.3Q652.3 211.9 652.3 215.9V248.0Z"/></g><text class="tick" x="634.9" y="270" text-anchor="middle">15時</text><g class="bar-hit"><title>16時台　¥46,656（13組）</title><rect class="hit" x="653.3" y="16" width="36.8" height="232"/><path class="bar" d="M654.3 248.0V215.9Q654.3 211.9 658.3 211.9H685.2Q689.2 211.9 689.2 215.9V248.0Z"/></g><g class="bar-hit"><title>17時台　¥77,760（22組）</title><rect class="hit" x="690.2" y="16" width="36.8" height="232"/><path class="bar" d="M691.2 248.0V191.9Q691.2 187.9 695.2 187.9H722.0Q726.0 187.9 726.0 191.9V248.0Z"/></g><g class="bar-hit"><title>18時台　¥171,072（48組）</title><rect class="hit" x="727.0" y="16" width="36.8" height="232"/><path class="bar" d="M728.0 248.0V119.7Q728.0 115.7 732.0 115.7H758.8Q762.8 115.7 762.8 119.7V248.0Z"/></g><text class="tick" x="745.4" y="270" text-anchor="middle">18時</text><g class="bar-hit"><title>19時台　¥248,832（70組）</title><rect class="hit" x="763.8" y="16" width="36.8" height="232"/><path class="bar" d="M764.8 248.0V59.6Q764.8 55.6 768.8 55.6H795.7Q799.7 55.6 799.7 59.6V248.0Z"/></g><g class="bar-hit"><title>20時台　¥217,728（61組）</title><rect class="hit" x="800.7" y="16" width="36.8" height="232"/><path class="bar" d="M801.7 248.0V83.6Q801.7 79.6 805.7 79.6H832.5Q836.5 79.6 836.5 83.6V248.0Z"/></g><g class="bar-hit"><title>21時台　¥139,968（39組）</title><rect class="hit" x="837.5" y="16" width="36.8" height="232"/><path class="bar" d="M838.5 248.0V143.8Q838.5 139.8 842.5 139.8H869.3Q873.3 139.8 873.3 143.8V248.0Z"/></g><text class="tick" x="855.9" y="270" text-anchor="middle">21時</text><g class="bar-hit"><title>22時台　¥77,760（22組）</title><rect class="hit" x="874.3" y="16" width="36.8" height="232"/><path class="bar" d="M875.3 248.0V191.9Q875.3 187.9 879.3 187.9H906.2Q910.2 187.9 910.2 191.9V248.0Z"/></g><text class="peak-label" x="782.2" y="47.6" text-anchor="middle">¥248,832</text></svg>
+          <details class="chart-table">
+            <summary>表で見る</summary>
+            <table class="detail-table">
+              <thead>
+                <tr><th>時間帯</th><th class="num">売上</th><th class="num">組数</th></tr>
+              </thead>
+              <tbody>
+                  <tr><td>11時台</td><td class="num">¥46,656</td><td class="num">13組</td></tr>
+                  <tr><td>12時台</td><td class="num">¥217,728</td><td class="num">61組</td></tr>
+                  <tr><td>13時台</td><td class="num">¥186,624</td><td class="num">52組</td></tr>
+                  <tr><td>14時台</td><td class="num">¥77,760</td><td class="num">22組</td></tr>
+                  <tr><td>15時台</td><td class="num">¥46,656</td><td class="num">13組</td></tr>
+                  <tr><td>16時台</td><td class="num">¥46,656</td><td class="num">13組</td></tr>
+                  <tr><td>17時台</td><td class="num">¥77,760</td><td class="num">22組</td></tr>
+                  <tr><td>18時台</td><td class="num">¥171,072</td><td class="num">48組</td></tr>
+                  <tr><td>19時台</td><td class="num">¥248,832</td><td class="num">70組</td></tr>
+                  <tr><td>20時台</td><td class="num">¥217,728</td><td class="num">61組</td></tr>
+                  <tr><td>21時台</td><td class="num">¥139,968</td><td class="num">39組</td></tr>
+                  <tr><td>22時台</td><td class="num">¥77,760</td><td class="num">22組</td></tr>
+              </tbody>
+            </table>
+            <p class="section-note">表にない時間帯の売上は ¥0 です。</p>
+          </details>
+        </section>
+
+        <!-- 人気商品 -->
+        <div class="ranking-grid">
+          <section class="menu-panel" aria-labelledby="rank-qty-heading">
+            <div class="section-head">
+              <h2 id="rank-qty-heading">人気商品（販売数量順）</h2>
+              <span class="section-note">上位 10 品</span>
+            </div>
+            <ol class="ranking-list">
+              <li>
+                <span class="rank">1</span>
+                <span class="rank-name">ポテト</span>
+                <span class="rank-bar"><span style="width: 100.0%"></span></span>
+                <span class="rank-value">503個<small>¥191,140</small></span>
+              </li>
+              <li>
+                <span class="rank">2</span>
+                <span class="rank-name">コーラ</span>
+                <span class="rank-bar"><span style="width: 90.5%"></span></span>
+                <span class="rank-value">455個<small>¥127,400</small></span>
+              </li>
+              <li>
+                <span class="rank">3</span>
+                <span class="rank-name">三日月バーガー</span>
+                <span class="rank-bar"><span style="width: 81.9%"></span></span>
+                <span class="rank-value">412個<small>¥403,760</small></span>
+              </li>
+              <li>
+                <span class="rank">4</span>
+                <span class="rank-name">チーズバーガー</span>
+                <span class="rank-bar"><span style="width: 53.3%"></span></span>
+                <span class="rank-value">268個<small>¥235,840</small></span>
+              </li>
+              <li>
+                <span class="rank">5</span>
+                <span class="rank-name">てりやきバーガー</span>
+                <span class="rank-bar"><span style="width: 45.9%"></span></span>
+                <span class="rank-value">231個<small>¥212,520</small></span>
+              </li>
+              <li>
+                <span class="rank">6</span>
+                <span class="rank-name">三日月シェイク</span>
+                <span class="rank-bar"><span style="width: 41.7%"></span></span>
+                <span class="rank-value">210個<small>¥109,200</small></span>
+              </li>
+              <li>
+                <span class="rank">7</span>
+                <span class="rank-name">三日月ナゲット</span>
+                <span class="rank-bar"><span style="width: 37.2%"></span></span>
+                <span class="rank-value">187個<small>¥89,760</small></span>
+              </li>
+              <li>
+                <span class="rank">8</span>
+                <span class="rank-name">バニラソフト</span>
+                <span class="rank-bar"><span style="width: 32.6%"></span></span>
+                <span class="rank-value">164個<small>¥59,040</small></span>
+              </li>
+              <li>
+                <span class="rank">9</span>
+                <span class="rank-name">月見バーガー</span>
+                <span class="rank-bar"><span style="width: 18.9%"></span></span>
+                <span class="rank-value">95個<small>¥85,500</small></span>
+              </li>
+              <li>
+                <span class="rank">10</span>
+                <span class="rank-name">黒ごまバーガー</span>
+                <span class="rank-bar"><span style="width: 7.6%"></span></span>
+                <span class="rank-value">38個<small>¥41,040</small></span>
+              </li>
+            </ol>
+          </section>
+          <section class="menu-panel" aria-labelledby="rank-amt-heading">
+            <div class="section-head">
+              <h2 id="rank-amt-heading">人気商品（売上金額順）</h2>
+              <span class="section-note">上位 10 品</span>
+            </div>
+            <ol class="ranking-list">
+              <li>
+                <span class="rank">1</span>
+                <span class="rank-name">三日月バーガー</span>
+                <span class="rank-bar"><span style="width: 100.0%"></span></span>
+                <span class="rank-value">¥403,760<small>412個</small></span>
+              </li>
+              <li>
+                <span class="rank">2</span>
+                <span class="rank-name">チーズバーガー</span>
+                <span class="rank-bar"><span style="width: 58.4%"></span></span>
+                <span class="rank-value">¥235,840<small>268個</small></span>
+              </li>
+              <li>
+                <span class="rank">3</span>
+                <span class="rank-name">てりやきバーガー</span>
+                <span class="rank-bar"><span style="width: 52.6%"></span></span>
+                <span class="rank-value">¥212,520<small>231個</small></span>
+              </li>
+              <li>
+                <span class="rank">4</span>
+                <span class="rank-name">ポテト</span>
+                <span class="rank-bar"><span style="width: 47.3%"></span></span>
+                <span class="rank-value">¥191,140<small>503個</small></span>
+              </li>
+              <li>
+                <span class="rank">5</span>
+                <span class="rank-name">コーラ</span>
+                <span class="rank-bar"><span style="width: 31.6%"></span></span>
+                <span class="rank-value">¥127,400<small>455個</small></span>
+              </li>
+              <li>
+                <span class="rank">6</span>
+                <span class="rank-name">三日月シェイク</span>
+                <span class="rank-bar"><span style="width: 27.0%"></span></span>
+                <span class="rank-value">¥109,200<small>210個</small></span>
+              </li>
+              <li>
+                <span class="rank">7</span>
+                <span class="rank-name">三日月ナゲット</span>
+                <span class="rank-bar"><span style="width: 22.2%"></span></span>
+                <span class="rank-value">¥89,760<small>187個</small></span>
+              </li>
+              <li>
+                <span class="rank">8</span>
+                <span class="rank-name">月見バーガー</span>
+                <span class="rank-bar"><span style="width: 21.2%"></span></span>
+                <span class="rank-value">¥85,500<small>95個</small></span>
+              </li>
+              <li>
+                <span class="rank">9</span>
+                <span class="rank-name">バニラソフト</span>
+                <span class="rank-bar"><span style="width: 14.6%"></span></span>
+                <span class="rank-value">¥59,040<small>164個</small></span>
+              </li>
+              <li>
+                <span class="rank">10</span>
+                <span class="rank-name">黒ごまバーガー</span>
+                <span class="rank-bar"><span style="width: 10.2%"></span></span>
+                <span class="rank-value">¥41,040<small>38個</small></span>
+              </li>
+            </ol>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

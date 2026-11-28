@@ -146,6 +146,7 @@ backend/src/main/java/com/mikazuki/tableorder/
 ├── order/           # 注文、注文取消
 ├── call/            # 呼び出し
 ├── stats/           # 売上統計
+├── dashboard/       # ダッシュボード（テーブル状況・呼び出し履歴の取得）
 ├── storage/         # 画像保存（ローカル／S3 の切り替え）
 └── realtime/        # WebSocket 配信、購読時の権限チェック
 ```
@@ -287,7 +288,8 @@ frontend/src/
 - 金額は税込の整数（円）で `INT` 型に保持する。
 - 日時は `DATETIME` 型とし、アプリケーションと DB のタイムゾーンを `Asia/Tokyo` に統一する。
 - 主キーは `BIGINT` の自動採番とする。ただし URL に露出する識別子には、推測困難なランダム文字列（トークン）を別カラムで持つ。
-- 商品とテーブルは、過去の注文・統計から参照されるため論理削除（`deleted` フラグ）とする。
+- トークン（`table_token`、`session_token`）は 128 ビットの乱数を Base64URL（パディングなし）で表した 22 文字とし、`CHAR(22)` で保持する。大文字・小文字を区別するため、照合順序は `ascii_bin` とする。
+- カテゴリ・商品・テーブルは、過去の注文・統計や論理削除済みの行から参照されるため論理削除（`deleted` フラグ）とする。
 
 ### 7.2 ER 図
 
@@ -307,12 +309,14 @@ erDiagram
         VARCHAR password_hash
         INT failed_login_count
         DATETIME locked_until
+        INT lock_count
         DATETIME updated_at
     }
     categories {
         BIGINT id PK
         VARCHAR name
         INT sort_order
+        BOOLEAN deleted
     }
     dishes {
         BIGINT id PK
@@ -376,10 +380,10 @@ ER 図では主要なカラムのみ記載している。全テーブルに `cre
 
 | テーブル | 要点 |
 | --- | --- |
-| `admin_account` | 管理者パスワードを 1 行だけ保持する。パスワードは BCrypt でハッシュ化する。ログイン失敗回数とロック期限もここで管理する |
-| `categories` | `sort_order` で表示順を管理する |
+| `admin_account` | 管理者パスワードを 1 行だけ保持する。パスワードは BCrypt でハッシュ化する。ログイン失敗回数、ロック期限、ロック回数もここで管理する |
+| `categories` | `sort_order` で表示順を管理する。論理削除済みの商品から参照されるため、削除は論理削除とする |
 | `dishes` | `visible`（表示）、`sold_out`（売り切れ）、`deleted`（論理削除）を個別のフラグで持つ |
-| `dining_tables` | MySQL の予約語 `TABLE` との混同を避けるため `dining_tables` とする。`table_token` は QR コードの URL に使うランダム文字列で、再発行時に更新する。テーブル名は論理削除されていないもの同士で一意とする |
+| `dining_tables` | MySQL の予約語 `TABLE` との混同を避けるため `dining_tables` とする。`table_token` は QR コードの URL に使うランダム文字列で、再発行時に更新する。テーブル名は論理削除されていないもの同士で一意とし、生成列 `active_name`（論理削除されていないときだけ `name` が入る）への一意制約で保証する |
 | `table_sessions` | `status` は `OPEN`（利用中）、`PAID`（会計済み）、`FORCE_CLOSED`（強制クローズ）の 3 値。会計待ちは `checkout_requested` で表す。1 テーブルにつき `OPEN` のセッションが 1 つまでであることを、生成列 `open_table_id`（`status = 'OPEN'` のときだけ `table_id` が入る）への一意制約で保証する |
 | `cart_items` | `(session_id, dish_id)` で一意。同じ商品を追加した場合は数量を加算する |
 | `orders` | 1 回の注文確定で 1 行作成する |
@@ -421,7 +425,7 @@ ER 図では主要なカラムのみ記載している。全テーブルに `cre
 | 認証方式 | Spring Security によるセッション認証。ログイン API にパスワードを送信し、成功するとセッション Cookie を発行する |
 | Cookie | `HttpOnly`、`Secure`（本番）、`SameSite=Lax` |
 | パスワード | BCrypt でハッシュ化して `admin_account` に保存する。文字数の下限は US-11。UTF-8 で 72 バイトを超える値は受け付けない（BCrypt の上限） |
-| ログイン試行制限 | 回数とロック時間は US-10。失敗回数とロック期限は DB に保存する |
+| ログイン試行制限 | 回数とロック時間は US-10。失敗回数、ロック期限、ロック回数（ログイン成功後に何回ロックしたか。ロック時間の計算に使う）は DB に保存する |
 | セッション有効期限 | 長さは US-10。Spring のセッションタイムアウトは無操作時間の判定のため、ログイン時刻をセッションに保存し、リクエストごとに経過時間を検証する |
 | CSRF 対策 | `CookieCsrfTokenRepository` を使用し、axios が `X-XSRF-TOKEN` ヘッダーを自動送信する |
 | 認可 | `/api/admin/**` はログイン済みの場合のみ許可する（`/api/admin/auth/login` を除く） |
@@ -543,6 +547,8 @@ HTTP ステータスコードも処理結果に応じて設定する（成功は
 
 - 操作（カート追加、注文確定など）はすべて REST API で行い、WebSocket はサーバーからの通知にのみ使用する。これにより、操作の検証・トランザクション・テストを REST 側に集約できる。
 - 接続先は `/ws`（STOMP over WebSocket）とする。
+- WebSocket の接続には Cookie が付くため、接続は同一オリジンからだけ受け付け（Origin ヘッダーで判定する）、他サイトからの接続による CSRF を防ぐ。CONNECT フレームに CSRF トークンは付けない。
+- クライアントからの SEND は受け付けない。許可していないトピックの購読は拒否する。
 - 再接続時には REST API で最新状態を取得し直し、切断中に取りこぼした通知を補う。
 
 ### 10.2 トピック

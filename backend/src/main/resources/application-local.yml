@@ -1,0 +1,16 @@
+# ローカル開発用の設定。DB は docker compose で起動した MySQL 8.4 を使う。
+# 接続情報はリポジトリの .env と同じ値を環境変数で渡す。パスワードはここに書かない。
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/${MYSQL_DATABASE:tableorder}?connectionTimeZone=Asia/Tokyo&forceConnectionTimeZoneToSession=true
+    username: ${MYSQL_USER:tableorder}
+    password: ${MYSQL_PASSWORD}
+  flyway:
+    # デモ用のカテゴリ・商品・テーブルも読み込む（技術設計書 7.6）
+    locations: classpath:db/migration,classpath:db/demo
+
+springdoc:
+  swagger-ui:
+    # Swagger UI から状態を変える API を試すとき、XSRF-TOKEN Cookie の値を X-XSRF-TOKEN ヘッダーに付ける
+    csrf:
+      enabled: true
