@@ -29,13 +29,24 @@ public class DashboardService {
 	// テーブル状況と呼び出し履歴を同じ時点の内容で返すため、1 つのトランザクションで読む
 	@Transactional(readOnly = true)
 	public DashboardResponse getDashboard() {
-		List<DashboardTableResponse> tables = dashboardMapper.selectTables().stream()
+		List<DashboardTableResponse> tables = dashboardMapper.selectTables(null).stream()
 				.map(DashboardService::toTableResponse)
 				.toList();
 		List<AdminStaffCallResponse> recentCalls = dashboardMapper.selectRecentCalls(RECENT_CALL_LIMIT).stream()
 				.map(DashboardService::toCallResponse)
 				.toList();
 		return new DashboardResponse(tables, recentCalls);
+	}
+
+	/**
+	 * 1 テーブル分の状況。WebSocket の TABLE_STATUS_CHANGED で送る。
+	 * 呼び出し元のトランザクションの中で呼び、変更後の内容を読む。論理削除済みなら null
+	 */
+	public DashboardTableResponse getTable(long tableId) {
+		return dashboardMapper.selectTables(tableId).stream()
+				.map(DashboardService::toTableResponse)
+				.findFirst()
+				.orElse(null);
 	}
 
 	private static DashboardTableResponse toTableResponse(DashboardTableRow row) {

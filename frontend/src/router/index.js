@@ -27,6 +27,12 @@ const routes = [
         component: () => import('../views/admin/DashboardView.vue'),
         meta: { title: 'ダッシュボード' },
       },
+      {
+        path: 'orders',
+        name: 'admin-orders',
+        component: () => import('../views/admin/OrdersView.vue'),
+        meta: { title: '注文一覧' },
+      },
     ],
   },
 ]

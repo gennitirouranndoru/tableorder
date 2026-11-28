@@ -23,6 +23,11 @@ public class RealtimePublisher {
 		send(RealtimeTopics.ADMIN, new RealtimeMessage(type, data));
 	}
 
+	/** セッション向けトピック（同じ利用セッションの顧客端末）に送る */
+	public void sendToSession(String sessionToken, RealtimeMessageType type, Object data) {
+		send(RealtimeTopics.SESSION_PREFIX + sessionToken, new RealtimeMessage(type, data));
+	}
+
 	private void send(String destination, RealtimeMessage message) {
 		if (TransactionSynchronizationManager.isSynchronizationActive()) {
 			TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {

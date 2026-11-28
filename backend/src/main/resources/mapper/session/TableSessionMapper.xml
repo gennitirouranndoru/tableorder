@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mikazuki.tableorder.session.TableSessionMapper">
+
+    <select id="selectByIdForUpdate" resultType="com.mikazuki.tableorder.session.TableSession">
+        SELECT id, session_token, table_id, status
+        FROM table_sessions
+        WHERE id = #{sessionId}
+        FOR UPDATE
+    </select>
+
+</mapper>

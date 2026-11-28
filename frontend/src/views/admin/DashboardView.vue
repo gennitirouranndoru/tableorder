@@ -1,10 +1,10 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import { fetchDashboard } from '../../api/adminDashboard'
 import { ApiError } from '../../api/http'
 import { adminTopicStatus, subscribeAdminTopic } from '../../realtime/adminTopic'
-import { useAdminAuthStore } from '../../stores/adminAuth'
+import { useAdminLoginExpired } from '../../composables/useAdminLoginExpired'
 import { formatElapsed, formatTime, formatYen } from '../../utils/format'
 import { CALL_TYPES, DISPLAY_STATUSES } from '../../utils/labels'
 
@@ -14,9 +14,8 @@ import { CALL_TYPES, DISPLAY_STATUSES } from '../../utils/labels'
 const MAX_RECENT_CALLS = 20
 const ELAPSED_REFRESH_MS = 30000
 
-const route = useRoute()
 const router = useRouter()
-const adminAuthStore = useAdminAuthStore()
+const handleLoginExpired = useAdminLoginExpired()
 
 const tables = ref([])
 const recentCalls = ref([])
@@ -50,9 +49,7 @@ async function loadDashboard() {
       return
     }
     if (error instanceof ApiError && error.code === 'UNAUTHORIZED') {
-      // ログイン期限切れ。ログイン後にこの画面へ戻す
-      adminAuthStore.loggedIn = false
-      await router.replace({ name: 'admin-login', query: { redirect: route.fullPath } })
+      await handleLoginExpired()
       return
     }
     loadError.value = error instanceof ApiError ? error.message : String(error)

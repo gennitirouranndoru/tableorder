@@ -6,6 +6,12 @@ export const DISPLAY_STATUSES = {
   CHECKOUT_REQUESTED: { label: '会計待ち', tagType: 'danger' },
 }
 
+export const SESSION_STATUSES = {
+  OPEN: { label: '利用中', tagType: 'primary' },
+  PAID: { label: '会計済み', tagType: 'info' },
+  FORCE_CLOSED: { label: '強制クローズ', tagType: 'danger' },
+}
+
 export const CALL_TYPES = {
   STAFF: { label: '店員呼び出し', tagType: 'primary' },
   WATER: { label: 'お水', tagType: 'success' },

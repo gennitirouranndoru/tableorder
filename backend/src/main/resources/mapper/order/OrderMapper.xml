@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mikazuki.tableorder.order.OrderMapper">
+
+    <select id="selectAdminOrders" resultType="com.mikazuki.tableorder.order.AdminOrderRow">
+        SELECT o.id         AS order_id,
+               o.ordered_at,
+               o.session_id,
+               s.status     AS session_status,
+               s.table_id,
+               t.name       AS table_name
+        FROM orders o
+        JOIN table_sessions s ON s.id = o.session_id
+        JOIN dining_tables t ON t.id = s.table_id
+        WHERE o.ordered_at &gt;= #{from}
+          AND o.ordered_at &lt; #{to}
+        ORDER BY o.ordered_at DESC, o.id DESC
+    </select>
+
+    <select id="selectItemsByOrderIds" resultType="com.mikazuki.tableorder.order.OrderItem">
+        SELECT id, order_id, dish_id, dish_name, unit_price, quantity, cancelled_quantity
+        FROM order_items
+        WHERE order_id IN
+        <foreach item="orderId" collection="orderIds" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+        ORDER BY order_id, id
+    </select>
+
+    <select id="selectSessionIdByOrderItemId" resultType="long">
+        SELECT o.session_id
+        FROM order_items oi
+        JOIN orders o ON o.id = oi.order_id
+        WHERE oi.id = #{orderItemId}
+    </select>
+
+    <select id="selectItemByIdForUpdate" resultType="com.mikazuki.tableorder.order.OrderItem">
+        SELECT id, order_id, dish_id, dish_name, unit_price, quantity, cancelled_quantity
+        FROM order_items
+        WHERE id = #{orderItemId}
+        FOR UPDATE
+    </select>
+
+    <update id="addCancelledQuantity">
+        UPDATE order_items
+        SET cancelled_quantity = cancelled_quantity + #{quantity}
+        WHERE id = #{orderItemId}
+    </update>
+
+    <select id="selectTotalAmount" resultType="int">
+        SELECT COALESCE(SUM(oi.unit_price * (oi.quantity - oi.cancelled_quantity)), 0)
+        FROM orders o
+        JOIN order_items oi ON oi.order_id = o.id
+        WHERE o.session_id = #{sessionId}
+    </select>
+
+</mapper>

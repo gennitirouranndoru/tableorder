@@ -11,6 +11,8 @@ public final class RealtimeTopics {
 	public static final String TOPIC_PREFIX = "/topic";
 	/** 店舗向けトピック */
 	public static final String ADMIN = TOPIC_PREFIX + "/admin";
+	/** セッション向けトピックの接頭辞。後ろにセッショントークンを付ける */
+	public static final String SESSION_PREFIX = TOPIC_PREFIX + "/sessions/";
 
 	private RealtimeTopics() {
 	}

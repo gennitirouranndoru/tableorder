@@ -27,6 +27,9 @@
         FROM dining_tables t
         LEFT JOIN table_sessions s ON s.open_table_id = t.id
         WHERE t.deleted = FALSE
+        <if test="tableId != null">
+          AND t.id = #{tableId}
+        </if>
         ORDER BY t.name, t.id
     </select>
 
