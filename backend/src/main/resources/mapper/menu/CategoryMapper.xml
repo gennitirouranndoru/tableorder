@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mikazuki.tableorder.menu.CategoryMapper">
+
+    <sql id="selectColumns">
+        SELECT c.id         AS category_id,
+               c.name,
+               c.sort_order,
+               (SELECT COUNT(*)
+                FROM dishes d
+                WHERE d.category_id = c.id
+                  AND d.deleted = FALSE) AS dish_count
+        FROM categories c
+    </sql>
+
+    <!-- 表示順が同じ場合は ID の昇順 -->
+    <select id="selectAll" resultType="com.mikazuki.tableorder.menu.CategoryRow">
+        <include refid="selectColumns"/>
+        WHERE c.deleted = FALSE
+        ORDER BY c.sort_order, c.id
+    </select>
+
+    <select id="selectById" resultType="com.mikazuki.tableorder.menu.CategoryRow">
+        <include refid="selectColumns"/>
+        WHERE c.id = #{categoryId}
+          AND c.deleted = FALSE
+    </select>
+
+    <!-- 表示順は論理削除されていないカテゴリの最大 + 1。無ければ 1 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="categoryId" keyColumn="id">
+        INSERT INTO categories (name, sort_order)
+        SELECT #{name}, COALESCE(MAX(sort_order), 0) + 1
+        FROM categories
+        WHERE deleted = FALSE
+    </insert>
+
+    <update id="updateName">
+        UPDATE categories
+        SET name = #{name}
+        WHERE id = #{categoryId}
+          AND deleted = FALSE
+    </update>
+
+    <select id="selectIdForUpdate" resultType="java.lang.Long">
+        SELECT id
+        FROM categories
+        WHERE id = #{categoryId}
+          AND deleted = FALSE
+        FOR UPDATE
+    </select>
+
+    <!-- ID の昇順にロックし、同時に一括更新されてもデッドロックにならないようにする -->
+    <select id="selectAllIdsForUpdate" resultType="java.lang.Long">
+        SELECT id
+        FROM categories
+        WHERE deleted = FALSE
+        ORDER BY id
+        FOR UPDATE
+    </select>
+
+    <select id="countDishes" resultType="int">
+        SELECT COUNT(*)
+        FROM dishes
+        WHERE category_id = #{categoryId}
+          AND deleted = FALSE
+    </select>
+
+    <update id="delete">
+        UPDATE categories
+        SET deleted = TRUE
+        WHERE id = #{categoryId}
+          AND deleted = FALSE
+    </update>
+
+    <update id="updateSortOrder">
+        UPDATE categories
+        SET sort_order = #{sortOrder}
+        WHERE id = #{categoryId}
+          AND deleted = FALSE
+    </update>
+
+</mapper>

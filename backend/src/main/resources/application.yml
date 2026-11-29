@@ -10,6 +10,12 @@ spring:
       accept-float-as-int: false
   flyway:
     locations: classpath:db/migration
+  servlet:
+    multipart:
+      # 商品画像の上限（2MB、API 詳細仕様 1.2）は AdminImageService で判定し、VALIDATION_ERROR を返す。
+      # ここは少し大きめにし、上限を少し超えた画像も受け取ってから理由を返せるようにする
+      max-file-size: 5MB
+      max-request-size: 5MB
   autoconfigure:
     # 管理者は DB の admin_account で認証するため、Spring Boot が作る仮のユーザーは使わない
     exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
@@ -33,3 +39,6 @@ mybatis:
 app:
   # 店舗ごとに変わる値（技術設計書 5.1）
   store-name: 三日月ハンバーガー
+  storage:
+    # 商品画像を保存するディレクトリ（技術設計書 3.2）。相対パスは起動したディレクトリから数える
+    local-dir: ${IMAGE_STORAGE_DIR:./uploads}

@@ -130,97 +130,99 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <el-alert
-    v-if="adminTopicStatus === 'disconnected'"
-    title="リアルタイム更新が切断されています。自動で再接続します。"
-    type="warning"
-    show-icon
-    :closable="false"
-    style="margin-bottom: 16px"
-  />
-  <el-alert
-    v-if="loadError"
-    :title="loadError"
-    type="error"
-    show-icon
-    :closable="false"
-    style="margin-bottom: 16px"
-  />
+  <div>
+    <el-alert
+      v-if="adminTopicStatus === 'disconnected'"
+      title="リアルタイム更新が切断されています。自動で再接続します。"
+      type="warning"
+      show-icon
+      :closable="false"
+      style="margin-bottom: 16px"
+    />
+    <el-alert
+      v-if="loadError"
+      :title="loadError"
+      type="error"
+      show-icon
+      :closable="false"
+      style="margin-bottom: 16px"
+    />
 
-  <el-row :gutter="16">
-    <el-col :span="16">
-      <el-card v-loading="loading" shadow="never">
-        <template #header>
-          <div style="display: flex; align-items: center; justify-content: space-between">
-            <el-text tag="b">テーブル状況</el-text>
-            <el-space>
-              <el-tag
-                v-for="item in statusCounts"
-                :key="item.status"
-                :type="item.tagType"
-                effect="dark"
-              >
-                {{ item.label }} {{ item.count }}
-              </el-tag>
-            </el-space>
-          </div>
-        </template>
-
-        <el-empty v-if="!loading && tables.length === 0" description="テーブルがありません" />
-        <div v-else class="table-grid">
-          <el-card
-            v-for="table in tables"
-            :key="table.tableId"
-            :shadow="sessionPath(table) ? 'hover' : 'never'"
-            :style="tableCardStyle(table)"
-            @click="openSession(table)"
-          >
+    <el-row :gutter="16">
+      <el-col :span="16">
+        <el-card v-loading="loading" shadow="never">
+          <template #header>
             <div style="display: flex; align-items: center; justify-content: space-between">
-              <el-text tag="b" size="large">{{ table.tableName }}</el-text>
-              <el-tag :type="DISPLAY_STATUSES[table.displayStatus]?.tagType" effect="dark">
-                {{ DISPLAY_STATUSES[table.displayStatus]?.label ?? table.displayStatus }}
-              </el-tag>
+              <el-text tag="b">テーブル状況</el-text>
+              <el-space>
+                <el-tag
+                  v-for="item in statusCounts"
+                  :key="item.status"
+                  :type="item.tagType"
+                  effect="dark"
+                >
+                  {{ item.label }} {{ item.count }}
+                </el-tag>
+              </el-space>
             </div>
-            <el-descriptions
-              v-if="table.displayStatus !== 'VACANT'"
-              :column="1"
-              size="small"
-              style="margin-top: 12px"
-            >
-              <el-descriptions-item label="人数">{{ table.guestCount }}名</el-descriptions-item>
-              <el-descriptions-item label="経過">
-                {{ formatElapsed(table.startedAt, nowMillis) }}
-              </el-descriptions-item>
-              <el-descriptions-item label="合計">
-                {{ formatYen(table.totalAmount) }}
-              </el-descriptions-item>
-            </el-descriptions>
-          </el-card>
-        </div>
-      </el-card>
-    </el-col>
+          </template>
 
-    <el-col :span="8">
-      <el-card v-loading="loading" shadow="never">
-        <template #header>
-          <el-text tag="b">呼び出し履歴</el-text>
-        </template>
-        <el-table :data="recentCalls" row-key="callId" empty-text="呼び出しはありません">
-          <el-table-column label="時刻" width="80">
-            <template #default="{ row }">{{ formatTime(row.calledAt) }}</template>
-          </el-table-column>
-          <el-table-column prop="tableName" label="テーブル" />
-          <el-table-column label="種別" width="130">
-            <template #default="{ row }">
-              <el-tag :type="CALL_TYPES[row.callType]?.tagType">
-                {{ CALL_TYPES[row.callType]?.label ?? row.callType }}
-              </el-tag>
-            </template>
-          </el-table-column>
-        </el-table>
-      </el-card>
-    </el-col>
-  </el-row>
+          <el-empty v-if="!loading && tables.length === 0" description="テーブルがありません" />
+          <div v-else class="table-grid">
+            <el-card
+              v-for="table in tables"
+              :key="table.tableId"
+              :shadow="sessionPath(table) ? 'hover' : 'never'"
+              :style="tableCardStyle(table)"
+              @click="openSession(table)"
+            >
+              <div style="display: flex; align-items: center; justify-content: space-between">
+                <el-text tag="b" size="large">{{ table.tableName }}</el-text>
+                <el-tag :type="DISPLAY_STATUSES[table.displayStatus]?.tagType" effect="dark">
+                  {{ DISPLAY_STATUSES[table.displayStatus]?.label ?? table.displayStatus }}
+                </el-tag>
+              </div>
+              <el-descriptions
+                v-if="table.displayStatus !== 'VACANT'"
+                :column="1"
+                size="small"
+                style="margin-top: 12px"
+              >
+                <el-descriptions-item label="人数">{{ table.guestCount }}名</el-descriptions-item>
+                <el-descriptions-item label="経過">
+                  {{ formatElapsed(table.startedAt, nowMillis) }}
+                </el-descriptions-item>
+                <el-descriptions-item label="合計">
+                  {{ formatYen(table.totalAmount) }}
+                </el-descriptions-item>
+              </el-descriptions>
+            </el-card>
+          </div>
+        </el-card>
+      </el-col>
+
+      <el-col :span="8">
+        <el-card v-loading="loading" shadow="never">
+          <template #header>
+            <el-text tag="b">呼び出し履歴</el-text>
+          </template>
+          <el-table :data="recentCalls" row-key="callId" empty-text="呼び出しはありません">
+            <el-table-column label="時刻" width="80">
+              <template #default="{ row }">{{ formatTime(row.calledAt) }}</template>
+            </el-table-column>
+            <el-table-column prop="tableName" label="テーブル" />
+            <el-table-column label="種別" width="130">
+              <template #default="{ row }">
+                <el-tag :type="CALL_TYPES[row.callType]?.tagType">
+                  {{ CALL_TYPES[row.callType]?.label ?? row.callType }}
+                </el-tag>
+              </template>
+            </el-table-column>
+          </el-table>
+        </el-card>
+      </el-col>
+    </el-row>
+  </div>
 </template>
 
 <style scoped>

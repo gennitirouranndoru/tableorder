@@ -33,6 +33,19 @@ const routes = [
         component: () => import('../views/admin/OrdersView.vue'),
         meta: { title: '注文一覧' },
       },
+      {
+        // sessionId は数字だけを受け付ける。それ以外はどのルートにも一致しない
+        path: 'sessions/:sessionId(\\d+)',
+        name: 'admin-session',
+        component: () => import('../views/admin/SessionView.vue'),
+        meta: { title: 'テーブル詳細' },
+      },
+      {
+        path: 'menu',
+        name: 'admin-menu',
+        component: () => import('../views/admin/MenuView.vue'),
+        meta: { title: 'メニュー管理' },
+      },
     ],
   },
 ]

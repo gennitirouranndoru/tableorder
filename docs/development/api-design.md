@@ -46,6 +46,7 @@
 | 商品画像 | JPEG、PNG、WebP。2MB 以下 |
 | 呼び出し履歴 | 新しい順に 20 件 |
 | 統計の `from` / `to` | `YYYY-MM-DD`。`from` ≦ `to`。`Asia/Tokyo` の日付 |
+| 注文一覧の `date` | `YYYY-MM-DD`。`Asia/Tokyo` の日付。今日の 6 日前〜今日 |
 
 空白を除いた結果が空なら `VALIDATION_ERROR`。
 
@@ -553,11 +554,15 @@
 | tables | array | 「2.6」 |
 | recentCalls | array | 「2.7」の店舗向け。新しい順、最大 20 件 |
 
-### 5.6 当日の注文一覧を取得する
+### 5.6 日付を指定して注文一覧を取得する
 
 `GET /orders`　F-S-04
 
-`orderedAt` が `Asia/Tokyo` の当日 0 時以上、翌日 0 時未満の注文。新しい順。ページングはしない。`data` は `{ "orders": [ 「2.5」の店舗向け ] }`。
+| 名前 | 位置 | 型 | 必須 | 説明 |
+| --- | --- | --- | --- | --- |
+| date | query | string | いいえ | `YYYY-MM-DD`。`Asia/Tokyo` の日付。省略時は今日。今日を含む直近 7 日間（今日の 6 日前〜今日）に限る |
+
+`orderedAt` が `date` の 0 時以上、翌日 0 時未満の注文。新しい順。ページングはしない。注文データは削除せず、7 日間の制限は一覧で表示する範囲だけに適用する。形式違い・範囲外は `VALIDATION_ERROR`（`field` は `date`）。`data` は `{ "orders": [ 「2.5」の店舗向け ] }`。
 
 ### 5.7 注文明細を取り消す
 
@@ -608,7 +613,7 @@
 | orders | array | — | 「2.5」の顧客向け。`orderedAt` の昇順 |
 | totalAmount | integer | — | |
 | taxAmount | integer | — | |
-| canReopen | boolean | — | このセッションが最後の終了済みであり、テーブルに `OPEN` が無いとき `true` |
+| canReopen | boolean | — | このセッションが最後の終了済みであり、テーブルに `OPEN` が無く、テーブルが論理削除されていないとき `true` |
 
 ```json
 {
@@ -679,6 +684,8 @@
 | checkoutRequested | boolean | — | `false` |
 | startedAt | string | — | |
 | closedAt | string | null | `null` |
+
+論理削除したテーブルのセッションは再開できない（`REOPEN_NOT_ALLOWED`）。
 
 `message` は `利用を再開しました`。失敗：`NOT_FOUND`、`REOPEN_NOT_ALLOWED`
 

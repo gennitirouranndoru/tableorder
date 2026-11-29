@@ -25,6 +25,9 @@ dist/
 .vite/
 coverage/
 
+# ローカルに保存した商品画像（app.storage.local-dir）
+uploads/
+
 # ログ
 *.log
 logs/

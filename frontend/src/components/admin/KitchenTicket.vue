@@ -42,7 +42,8 @@ const printItems = computed(() => props.order.items.filter((item) => item.effect
     margin: 4mm;
   }
 
-  body > :not(.kitchen-ticket) {
+  /* この伝票があるときだけ他を隠す。会計伝票の印刷用 CSS と同時に読み込まれても互いを隠さないようにする */
+  body:has(> .kitchen-ticket) > :not(.kitchen-ticket) {
     display: none !important;
   }
 

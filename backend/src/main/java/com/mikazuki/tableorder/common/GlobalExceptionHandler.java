@@ -10,6 +10,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
@@ -44,6 +46,18 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
 	public ResponseEntity<ApiResponse<Object>> handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException e) {
 		return validationError(ValidationErrorData.of(e.getName(), "値の形式が正しくありません"));
+	}
+
+	// 画像が multipart の上限（application.yml）を超えた場合
+	@ExceptionHandler(MaxUploadSizeExceededException.class)
+	public ResponseEntity<ApiResponse<Object>> handleMaxUploadSizeExceeded(MaxUploadSizeExceededException e) {
+		return validationError(ValidationErrorData.of("file", "画像は 2MB 以下にしてください"));
+	}
+
+	// multipart/form-data でないリクエストを画像のアップロードに送った場合など
+	@ExceptionHandler(MultipartException.class)
+	public ResponseEntity<ApiResponse<Object>> handleMultipart(MultipartException e) {
+		return validationError(ValidationErrorData.of("file", "画像を選択してください"));
 	}
 
 	@ExceptionHandler(NoResourceFoundException.class)

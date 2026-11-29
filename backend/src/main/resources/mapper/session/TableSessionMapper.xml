@@ -9,4 +9,83 @@
         FOR UPDATE
     </select>
 
+    <!-- ロックしない。テーブル ID は変わらないため、ロックの前に読んでよい -->
+    <select id="selectTableIdById" resultType="java.lang.Long">
+        SELECT table_id
+        FROM table_sessions
+        WHERE id = #{sessionId}
+    </select>
+
+    <!--
+        同じテーブルで現在 OPEN のセッションは open_table_id（一意）で結合する。
+        最後に終了したセッションは closed_at が最も新しいもの（ダッシュボードの last_closed_session_id と同じ求め方）。
+    -->
+    <select id="selectDetailById" resultType="com.mikazuki.tableorder.session.SessionDetailRow">
+        SELECT s.id                 AS session_id,
+               s.table_id,
+               t.name               AS table_name,
+               t.deleted            AS table_deleted,
+               s.guest_count,
+               s.status,
+               s.checkout_requested,
+               s.started_at,
+               s.closed_at,
+               o.id                 AS open_session_id,
+               o.checkout_requested AS open_session_checkout_requested,
+               (SELECT c.id
+                FROM table_sessions c
+                WHERE c.table_id = s.table_id
+                  AND c.closed_at IS NOT NULL
+                ORDER BY c.closed_at DESC, c.id DESC
+                LIMIT 1)            AS last_closed_session_id
+        FROM table_sessions s
+        JOIN dining_tables t ON t.id = s.table_id
+        LEFT JOIN table_sessions o ON o.open_table_id = s.table_id
+        WHERE s.id = #{sessionId}
+    </select>
+
+    <!-- 呼び出し元で行をロックして OPEN を確認済み。念のため条件にも OPEN を入れる -->
+    <update id="close">
+        UPDATE table_sessions
+        SET status    = #{status},
+            closed_at = #{closedAt}
+        WHERE id = #{sessionId}
+          AND status = 'OPEN'
+    </update>
+
+    <select id="selectTableDeletedForUpdate" resultType="java.lang.Boolean">
+        SELECT deleted
+        FROM dining_tables
+        WHERE id = #{tableId}
+        FOR UPDATE
+    </select>
+
+    <select id="selectOpenSessionIdForUpdate" resultType="java.lang.Long">
+        SELECT id
+        FROM table_sessions
+        WHERE open_table_id = #{tableId}
+        FOR UPDATE
+    </select>
+
+    <!-- 最後に終了したセッションの求め方はダッシュボードの last_closed_session_id と同じ -->
+    <select id="selectLastClosedSessionIdForUpdate" resultType="java.lang.Long">
+        SELECT id
+        FROM table_sessions
+        WHERE table_id = #{tableId}
+          AND closed_at IS NOT NULL
+        ORDER BY closed_at DESC, id DESC
+        LIMIT 1
+        FOR UPDATE
+    </select>
+
+    <!-- 同じテーブルに OPEN が残っていれば一意制約（uk_table_sessions_open_table_id）で失敗する -->
+    <update id="reopen">
+        UPDATE table_sessions
+        SET status             = 'OPEN',
+            closed_at          = NULL,
+            checkout_requested = FALSE
+        WHERE id = #{sessionId}
+          AND status &lt;&gt; 'OPEN'
+    </update>
+
 </mapper>

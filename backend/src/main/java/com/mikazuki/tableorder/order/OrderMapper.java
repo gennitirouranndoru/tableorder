@@ -12,6 +12,9 @@ public interface OrderMapper {
 	/** orderedAt が from 以上 to 未満の注文（明細を除く）。新しい順 */
 	List<AdminOrderRow> selectAdminOrders(@Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
 
+	/** 利用セッションの注文（明細を除く）。注文時刻の昇順 */
+	List<Order> selectOrdersBySessionId(@Param("sessionId") long sessionId);
+
 	/** 指定した注文の明細。注文ごとに登録順 */
 	List<OrderItem> selectItemsByOrderIds(@Param("orderIds") List<Long> orderIds);
 

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mikazuki.tableorder.menu.DishMapper">
+
+    <sql id="selectColumns">
+        SELECT d.id     AS dish_id,
+               d.category_id,
+               c.name   AS category_name,
+               d.name,
+               d.price,
+               d.description,
+               d.image_url,
+               d.sort_order,
+               d.visible,
+               d.sold_out
+        FROM dishes d
+        JOIN categories c ON c.id = d.category_id
+    </sql>
+
+    <!-- 論理削除したカテゴリには商品が残らない（削除時に確認する）ため、カテゴリの deleted は見ない -->
+    <select id="selectAll" resultType="com.mikazuki.tableorder.menu.DishRow">
+        <include refid="selectColumns"/>
+        WHERE d.deleted = FALSE
+        <if test="categoryId != null">
+          AND d.category_id = #{categoryId}
+        </if>
+        ORDER BY c.sort_order, c.id, d.sort_order, d.id
+    </select>
+
+    <select id="selectById" resultType="com.mikazuki.tableorder.menu.DishRow">
+        <include refid="selectColumns"/>
+        WHERE d.id = #{dishId}
+          AND d.deleted = FALSE
+    </select>
+
+    <!-- 表示順を省略したときは、そのカテゴリで論理削除されていない商品の最大 + 1。無ければ 1 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="dishId" keyColumn="id">
+        INSERT INTO dishes (category_id, name, price, description, image_url, sort_order, visible, sold_out)
+        <choose>
+            <when test="request.sortOrder != null">
+                VALUES (#{request.categoryId}, #{request.name}, #{request.price}, #{request.description},
+                        #{request.imageUrl}, #{request.sortOrder}, #{visible}, FALSE)
+            </when>
+            <otherwise>
+                SELECT #{request.categoryId}, #{request.name}, #{request.price}, #{request.description},
+                       #{request.imageUrl}, COALESCE(MAX(sort_order), 0) + 1, #{visible}, FALSE
+                FROM dishes
+                WHERE category_id = #{request.categoryId}
+                  AND deleted = FALSE
+            </otherwise>
+        </choose>
+    </insert>
+
+    <update id="update">
+        UPDATE dishes
+        SET category_id = #{request.categoryId},
+            name        = #{request.name},
+            price       = #{request.price},
+            description = #{request.description},
+            image_url   = #{request.imageUrl},
+            sort_order  = #{request.sortOrder}
+        WHERE id = #{dishId}
+          AND deleted = FALSE
+    </update>
+
+    <update id="delete">
+        UPDATE dishes
+        SET deleted = TRUE
+        WHERE id = #{dishId}
+          AND deleted = FALSE
+    </update>
+
+    <update id="updateVisible">
+        UPDATE dishes
+        SET visible = #{visible}
+        WHERE id = #{dishId}
+          AND deleted = FALSE
+    </update>
+
+    <update id="updateSoldOut">
+        UPDATE dishes
+        SET sold_out = #{soldOut}
+        WHERE id = #{dishId}
+          AND deleted = FALSE
+    </update>
+
+</mapper>

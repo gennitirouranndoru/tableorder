@@ -13,6 +13,8 @@ public enum ErrorCode {
 	INVALID_PASSWORD(HttpStatus.UNAUTHORIZED, "パスワードが正しくありません"),
 	FORBIDDEN(HttpStatus.FORBIDDEN, "この操作は許可されていません"),
 	NOT_FOUND(HttpStatus.NOT_FOUND, "対象のデータが見つかりません"),
+	CATEGORY_HAS_DISHES(HttpStatus.CONFLICT, "商品が登録されているカテゴリは削除できません"),
+	REOPEN_NOT_ALLOWED(HttpStatus.CONFLICT, "この利用は再開できません"),
 	ALREADY_CLOSED(HttpStatus.CONFLICT, "この利用はすでに会計済み、または強制クローズ済みです"),
 	LOGIN_LOCKED(HttpStatus.TOO_MANY_REQUESTS, "ログインの失敗が続いたため、しばらくログインできません"),
 	INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "サーバーでエラーが発生しました。時間をおいて再度お試しください");

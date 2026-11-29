@@ -17,6 +17,13 @@
         ORDER BY o.ordered_at DESC, o.id DESC
     </select>
 
+    <select id="selectOrdersBySessionId" resultType="com.mikazuki.tableorder.order.Order">
+        SELECT id, session_id, ordered_at
+        FROM orders
+        WHERE session_id = #{sessionId}
+        ORDER BY ordered_at, id
+    </select>
+
     <select id="selectItemsByOrderIds" resultType="com.mikazuki.tableorder.order.OrderItem">
         SELECT id, order_id, dish_id, dish_name, unit_price, quantity, cancelled_quantity
         FROM order_items

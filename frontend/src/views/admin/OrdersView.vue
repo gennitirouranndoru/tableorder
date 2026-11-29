@@ -1,17 +1,23 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
-import { ElMessage } from 'element-plus'
-import 'element-plus/es/components/message/style/css'
-import { cancelOrderItem, fetchTodayOrders } from '../../api/adminOrders'
+import { fetchOrders } from '../../api/adminOrders'
 import { ApiError } from '../../api/http'
+import CancelOrderItemDialog from '../../components/admin/CancelOrderItemDialog.vue'
 import KitchenTicket from '../../components/admin/KitchenTicket.vue'
 import { useAdminLoginExpired } from '../../composables/useAdminLoginExpired'
 import { adminTopicStatus, subscribeAdminTopic } from '../../realtime/adminTopic'
-import { formatFileDateTime, formatTime } from '../../utils/format'
+import {
+  addDaysToDateText,
+  formatDateWithWeekday,
+  formatFileDateTime,
+  formatTime,
+  todayDateText,
+} from '../../utils/format'
 import { SESSION_STATUSES } from '../../utils/labels'
 import { printDocument } from '../../utils/print'
 
-// 注文一覧（SC-S-03）。当日の注文を新しい順に表示する（US-13）。
+// 注文一覧（SC-S-03）。選んだ日の注文を新しい順に表示する（US-13）。
+// 初期表示は今日。今日を含む直近 7 日間から選べる。
 // 注文明細の取消（US-14）とキッチン伝票の出力（US-25、印刷または PDF 保存）を行う。
 // 新しい注文の通知と通知音は共通レイアウトが出す
 
@@ -21,13 +27,41 @@ const orders = ref([])
 const loading = ref(true)
 const loadError = ref('')
 
+// ---- 表示する日付（API 詳細仕様 5.6） ----
+
+const ORDER_LIST_DAYS = 7
+
+const selectedDate = ref(todayDateText())
+
+// 画面を開いたまま日付が変わっても直近 7 日間になるよう、選択肢は開くたびに作り直す
+const dateOptions = ref([])
+
+function refreshDateOptions() {
+  const today = todayDateText()
+  dateOptions.value = Array.from({ length: ORDER_LIST_DAYS }, (_, index) => {
+    const date = addDaysToDateText(today, -index)
+    const prefix = index === 0 ? '今日 ' : index === 1 ? '昨日 ' : ''
+    return { value: date, label: `${prefix}${formatDateWithWeekday(date)}` }
+  })
+}
+
+refreshDateOptions()
+
+const isToday = computed(() => selectedDate.value === todayDateText())
+
+function changeDate() {
+  orders.value = []
+  loading.value = true
+  loadOrders()
+}
+
 // 古いリクエストの結果で新しい結果を上書きしないための番号
 let loadSequence = 0
 
 async function loadOrders() {
   const sequence = ++loadSequence
   try {
-    const data = await fetchTodayOrders()
+    const data = await fetchOrders(selectedDate.value)
     if (sequence !== loadSequence) {
       return
     }
@@ -49,7 +83,11 @@ async function loadOrders() {
   }
 }
 
+// 新しい注文は今日の一覧にだけ追加する。過去の日付の表示中は追加しない（通知音は共通レイアウトが鳴らす）
 function addOrder(order) {
+  if (!isToday.value) {
+    return
+  }
   if (orders.value.some((existing) => existing.orderId === order.orderId)) {
     return
   }
@@ -88,45 +126,20 @@ const cancelDialog = reactive({
   visible: false,
   order: null,
   item: null,
-  quantity: 1,
-  submitting: false,
 })
 
 function openCancelDialog(order, item) {
   cancelDialog.order = order
   cancelDialog.item = item
-  cancelDialog.quantity = 1
   cancelDialog.visible = true
 }
 
-async function submitCancel() {
-  if (cancelDialog.submitting) {
-    return
-  }
+// 取消後の数量・金額を、表示中の明細に反映する
+function applyCancelled(data) {
   const { item } = cancelDialog
-  cancelDialog.submitting = true
-  try {
-    const data = await cancelOrderItem(item.orderItemId, cancelDialog.quantity)
-    item.cancelledQuantity = data.cancelledQuantity
-    item.effectiveQuantity = data.effectiveQuantity
-    item.amount = data.amount
-    cancelDialog.visible = false
-    ElMessage.success('注文を取り消しました')
-  } catch (error) {
-    if (error instanceof ApiError && error.code === 'UNAUTHORIZED') {
-      cancelDialog.visible = false
-      await handleLoginExpired()
-      return
-    }
-    ElMessage.error(error instanceof ApiError ? error.message : String(error))
-    // 会計済みになった、明細が無いなど、画面の内容が古い場合は取り直す
-    if (error instanceof ApiError && ['ALREADY_CLOSED', 'NOT_FOUND'].includes(error.code)) {
-      cancelDialog.visible = false
-      loadOrders()
-    }
-  } finally {
-    cancelDialog.submitting = false
-  }
+  item.cancelledQuantity = data.cancelledQuantity
+  item.effectiveQuantity = data.effectiveQuantity
+  item.amount = data.amount
 }
 
 // ---- キッチン伝票の出力（US-25）。PDF のファイル名の初期値は技術設計書 6.7 ----
@@ -144,7 +157,7 @@ async function printKitchenTicket(order) {
   printingOrder.value = null
 }
 
-const orderCountText = computed(() => `本日の注文 ${orders.value.length}件（新しい順）`)
+const orderCountText = computed(() => `注文 ${orders.value.length}件（新しい順）`)
 
 let unsubscribe = null
 
@@ -177,8 +190,26 @@ onBeforeUnmount(() => {
   />
 
   <div v-loading="loading">
-    <el-text tag="p" type="info" style="margin-bottom: 12px">{{ orderCountText }}</el-text>
-    <el-empty v-if="!loading && orders.length === 0" description="本日の注文はまだありません" />
+    <el-space :size="12" style="margin-bottom: 12px">
+      <el-select
+        v-model="selectedDate"
+        style="width: 160px"
+        @visible-change="(visible) => visible && refreshDateOptions()"
+        @change="changeDate"
+      >
+        <el-option
+          v-for="option in dateOptions"
+          :key="option.value"
+          :label="option.label"
+          :value="option.value"
+        />
+      </el-select>
+      <el-text type="info">{{ orderCountText }}</el-text>
+    </el-space>
+    <el-empty
+      v-if="!loading && orders.length === 0"
+      :description="isToday ? '本日の注文はまだありません' : 'この日の注文はありません'"
+    />
 
     <el-space v-else direction="vertical" fill :size="12" style="width: 100%">
       <el-card v-for="order in orders" :key="order.orderId" shadow="never">
@@ -241,41 +272,13 @@ onBeforeUnmount(() => {
     </el-space>
   </div>
 
-  <el-dialog
+  <CancelOrderItemDialog
     v-model="cancelDialog.visible"
-    title="注文を取り消しますか？"
-    width="420px"
-    :close-on-click-modal="!cancelDialog.submitting"
-  >
-    <template v-if="cancelDialog.item">
-      <el-text tag="p" style="margin-bottom: 16px">
-        {{ cancelDialog.order.tableName }} {{ cancelDialog.item.dishName }} ×
-        {{ cancelDialog.item.effectiveQuantity }}
-      </el-text>
-      <el-form label-position="top" @submit.prevent="submitCancel">
-        <el-form-item label="取り消す数量">
-          <el-input-number
-            v-model="cancelDialog.quantity"
-            :min="1"
-            :max="cancelDialog.item.effectiveQuantity"
-            :disabled="cancelDialog.item.effectiveQuantity === 1"
-            step-strictly
-          />
-        </el-form-item>
-      </el-form>
-      <el-text type="info" size="small"
-        >取り消した商品はテーブルの合計金額から除外されます。</el-text
-      >
-    </template>
-    <template #footer>
-      <el-button :disabled="cancelDialog.submitting" @click="cancelDialog.visible = false">
-        キャンセル
-      </el-button>
-      <el-button type="danger" :loading="cancelDialog.submitting" @click="submitCancel">
-        取り消す
-      </el-button>
-    </template>
-  </el-dialog>
+    :table-name="cancelDialog.order?.tableName"
+    :item="cancelDialog.item"
+    @cancelled="applyCancelled"
+    @stale="loadOrders"
+  />
 
   <KitchenTicket v-if="printingOrder" :order="printingOrder" />
 </template>

@@ -16,9 +16,11 @@ export default defineConfig({
     // スマートフォン実機から PC の IP アドレスでアクセスできるようにする（技術設計書 3.2）
     host: true,
     port: 5173,
-    // 本番と同じく同一オリジンで動かすため、/api と /ws を Spring Boot に転送する
+    // 本番と同じく同一オリジンで動かすため、/api、/images、/ws を Spring Boot に転送する。
+    // /images はローカルに保存した商品画像（技術設計書 3.2）
     proxy: {
       '/api': 'http://localhost:8080',
+      '/images': 'http://localhost:8080',
       '/ws': {
         target: 'http://localhost:8080',
         ws: true,

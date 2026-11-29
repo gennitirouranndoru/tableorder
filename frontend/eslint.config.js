@@ -26,6 +26,12 @@ export default [
       },
     },
   },
+  {
+    rules: {
+      // 用語集の名前が 1 単語のコンポーネント（会計伝票 = Receipt）は例外にする
+      'vue/multi-word-component-names': ['error', { ignores: ['Receipt'] }],
+    },
+  },
   // 書式は Prettier に任せ、ESLint の書式ルールを無効にする
   prettierConfig,
 ]
