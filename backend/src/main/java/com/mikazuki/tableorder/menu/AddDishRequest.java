@@ -1,5 +1,7 @@
 package com.mikazuki.tableorder.menu;
 
+import com.mikazuki.tableorder.common.MaxCodePoints;
+
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -16,7 +18,7 @@ public record AddDishRequest(
 		Long categoryId,
 
 		@NotBlank(message = "商品名を入力してください")
-		@Size(max = 50, message = "商品名は 50 文字以内にしてください")
+		@MaxCodePoints(value = 50, message = "商品名は 50 文字以内にしてください")
 		String name,
 
 		@NotNull(message = "価格を入力してください")
@@ -24,7 +26,7 @@ public record AddDishRequest(
 		@Max(value = 999999, message = "価格は 0〜999999 円にしてください")
 		Integer price,
 
-		@Size(max = 500, message = "説明は 500 文字以内にしてください")
+		@MaxCodePoints(value = 500, message = "説明は 500 文字以内にしてください")
 		String description,
 
 		@Pattern(regexp = DishInputs.IMAGE_URL_PATTERN, message = DishInputs.IMAGE_URL_MESSAGE)

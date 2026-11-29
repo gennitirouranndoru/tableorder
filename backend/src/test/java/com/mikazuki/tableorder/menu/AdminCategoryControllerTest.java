@@ -210,6 +210,16 @@ class AdminCategoryControllerTest {
 	}
 
 	@Test
+	void 絵文字も1文字として数えカテゴリ名は30文字まで追加できる() throws Exception {
+		// サロゲートペアも 1 文字（API 詳細仕様 1.2）
+		String name = new String(Character.toChars(0x1F354)).repeat(30);
+
+		send(post(BASE), "{\"name\":\"" + name + "\"}")
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.data.name").value(name));
+	}
+
+	@Test
 	void 前後の空白を除いて30文字なら追加できる() throws Exception {
 		String name = "あ".repeat(30);
 

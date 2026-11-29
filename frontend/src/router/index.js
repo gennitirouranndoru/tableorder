@@ -46,6 +46,12 @@ const routes = [
         component: () => import('../views/admin/MenuView.vue'),
         meta: { title: 'メニュー管理' },
       },
+      {
+        path: 'tables',
+        name: 'admin-tables',
+        component: () => import('../views/admin/TablesView.vue'),
+        meta: { title: 'テーブル管理' },
+      },
     ],
   },
 ]

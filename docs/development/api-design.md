@@ -50,6 +50,8 @@
 
 空白を除いた結果が空なら `VALIDATION_ERROR`。
 
+文字数は Unicode の文字（コードポイント）で数える。絵文字などのサロゲートペアも 1 文字とし、DB の `VARCHAR` の文字数と一致させる。
+
 ### 1.3 失敗時の `data`
 
 コードと HTTP ステータスは技術設計書 9.2。失敗時の `data` は原則 `null`。次だけ中身がある。
@@ -877,7 +879,7 @@
 | --- | --- | --- | --- | --- |
 | tableId | path | integer | はい | |
 
-ボディは無い。`data` は `tableId`、`tableName`、`tableToken`、`entryPath`。`message` は `QR コードを再発行しました`。失敗：`NOT_FOUND`
+ボディは無い。`data` は `tableId`、`tableName`、`tableToken`、`entryPath`。`message` は `QR コードを再発行しました`。失敗：`NOT_FOUND`、`TABLE_IN_USE`（利用中・会計待ちのテーブル）
 
 ### 5.29 売上の合計を取得する
 

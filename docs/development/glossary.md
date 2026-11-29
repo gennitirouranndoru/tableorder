@@ -46,6 +46,7 @@
 | テーブルトークン | `tableToken` | `table_token` | QR コードの URL に含むランダム文字列 |
 | QR コード | `qrCode` | — | テーブルトークンを含む URL を表す二次元コード。画像生成はブラウザで行う |
 | QR コードのパス | `entryPath` | — | ドメインを除いた入口。形式は `/t/{tableToken}` |
+| QR コードの再発行 | `regenerateToken` | — | テーブルトークンを新しく発行し直す。古い QR コードは無効になる |
 | 利用セッション | `TableSession` | `table_sessions` | 1 組の来店客が着席してから会計を終えるまでの単位 |
 | セッショントークン | `sessionToken` | `session_token` | 顧客端末が利用セッションを特定するためのランダム文字列。HTTP ヘッダーは `X-Session-Token` |
 | 人数 | `guestCount` | `guest_count` | 範囲は US-01。上限の定数名は `MAX_GUEST_COUNT` |

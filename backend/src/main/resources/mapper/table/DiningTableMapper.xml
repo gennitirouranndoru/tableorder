@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mikazuki.tableorder.table.DiningTableMapper">
+
+    <!-- OPEN の利用セッションは open_table_id（一意）で結合する。空席はセッションの列が NULL になる -->
+    <sql id="selectColumns">
+        SELECT t.id             AS table_id,
+               t.name           AS table_name,
+               t.table_token,
+               s.id IS NOT NULL AS has_open_session,
+               s.checkout_requested
+        FROM dining_tables t
+        LEFT JOIN table_sessions s ON s.open_table_id = t.id
+    </sql>
+
+    <!-- 名前が同じ並びになる場合は ID の昇順 -->
+    <select id="selectAll" resultType="com.mikazuki.tableorder.table.DiningTableRow">
+        <include refid="selectColumns"/>
+        WHERE t.deleted = FALSE
+        ORDER BY t.name, t.id
+    </select>
+
+    <select id="selectById" resultType="com.mikazuki.tableorder.table.DiningTableRow">
+        <include refid="selectColumns"/>
+        WHERE t.id = #{tableId}
+          AND t.deleted = FALSE
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="tableId" keyColumn="id">
+        INSERT INTO dining_tables (name, table_token)
+        VALUES (#{name}, #{tableToken})
+    </insert>
+
+    <update id="updateName">
+        UPDATE dining_tables
+        SET name = #{name}
+        WHERE id = #{tableId}
+          AND deleted = FALSE
+    </update>
+
+    <update id="updateToken">
+        UPDATE dining_tables
+        SET table_token = #{tableToken}
+        WHERE id = #{tableId}
+          AND deleted = FALSE
+    </update>
+
+    <select id="selectIdForUpdate" resultType="java.lang.Long">
+        SELECT id
+        FROM dining_tables
+        WHERE id = #{tableId}
+          AND deleted = FALSE
+        FOR UPDATE
+    </select>
+
+    <select id="existsOpenSession" resultType="boolean">
+        SELECT EXISTS(SELECT 1
+                      FROM table_sessions
+                      WHERE open_table_id = #{tableId})
+    </select>
+
+    <update id="delete">
+        UPDATE dining_tables
+        SET deleted = TRUE
+        WHERE id = #{tableId}
+          AND deleted = FALSE
+    </update>
+
+</mapper>

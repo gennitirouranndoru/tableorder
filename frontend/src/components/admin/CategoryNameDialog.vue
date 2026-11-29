@@ -5,6 +5,7 @@ import 'element-plus/es/components/message/style/css'
 import { addCategory, updateCategory } from '../../api/adminMenu'
 import { ApiError } from '../../api/http'
 import { useAdminLoginExpired } from '../../composables/useAdminLoginExpired'
+import { countCharacters } from '../../utils/text'
 
 // カテゴリの追加・名前変更ダイアログ（US-19）。メニュー管理（SC-S-05）で使う。
 // category を渡すと名前変更、渡さないと追加になる。結果は親の画面に知らせる
@@ -89,7 +90,13 @@ async function submit() {
     </el-text>
     <el-form label-position="top" @submit.prevent="submit">
       <el-form-item label="カテゴリ名" required :error="nameError">
-        <el-input v-model="name" maxlength="30" show-word-limit placeholder="例：セット" />
+        <el-input
+          v-model="name"
+          maxlength="30"
+          show-word-limit
+          :count-graphemes="countCharacters"
+          placeholder="例：セット"
+        />
       </el-form-item>
     </el-form>
     <template #footer>

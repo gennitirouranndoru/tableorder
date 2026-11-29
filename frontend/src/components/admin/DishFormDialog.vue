@@ -5,6 +5,7 @@ import 'element-plus/es/components/message/style/css'
 import { addDish, updateDish, uploadImage } from '../../api/adminMenu'
 import { ApiError } from '../../api/http'
 import { useAdminLoginExpired } from '../../composables/useAdminLoginExpired'
+import { countCharacters } from '../../utils/text'
 
 // 商品の追加・編集ダイアログ（US-20）。メニュー管理（SC-S-05）で使う。
 // dish を渡すと編集、渡さないと追加になる。入力の検証はサーバーで行い、項目ごとのエラーを表示する。
@@ -211,7 +212,12 @@ async function submit() {
         <el-text type="info" size="small" style="width: 100%">JPEG・PNG・WebP、2MB 以下</el-text>
       </el-form-item>
       <el-form-item label="商品名" required :error="fieldErrors.name">
-        <el-input v-model="form.name" maxlength="50" show-word-limit />
+        <el-input
+          v-model="form.name"
+          maxlength="50"
+          show-word-limit
+          :count-graphemes="countCharacters"
+        />
       </el-form-item>
       <el-form-item label="カテゴリ" required :error="fieldErrors.categoryId">
         <el-select v-model="form.categoryId" placeholder="カテゴリを選択">
@@ -252,6 +258,7 @@ async function submit() {
           type="textarea"
           :rows="3"
           maxlength="500"
+          :count-graphemes="countCharacters"
           show-word-limit
         />
       </el-form-item>

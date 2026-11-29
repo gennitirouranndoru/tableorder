@@ -356,6 +356,27 @@ class AdminDishControllerTest {
 	}
 
 	@Test
+	void 絵文字も1文字として数え商品名は50文字まで追加できる() throws Exception {
+		insertCategory(1, "バーガー", 1);
+		// サロゲートペアも 1 文字（API 詳細仕様 1.2）
+		String name = new String(Character.toChars(0x1F354)).repeat(50);
+
+		send(post(BASE), "{\"categoryId\":1,\"name\":\"" + name + "\",\"price\":980}")
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.data.name").value(name));
+	}
+
+	@Test
+	void 絵文字も1文字として数え説明は500文字まで追加できる() throws Exception {
+		insertCategory(1, "バーガー", 1);
+		String description = new String(Character.toChars(0x1F354)).repeat(500);
+
+		send(post(BASE), "{\"categoryId\":1,\"name\":\"A\",\"price\":980,\"description\":\"" + description + "\"}")
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.data.description").value(description));
+	}
+
+	@Test
 	void 説明は500文字まで追加できる() throws Exception {
 		insertCategory(1, "バーガー", 1);
 		String description = "あ".repeat(500);
