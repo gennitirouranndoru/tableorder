@@ -34,6 +34,11 @@ watch(visible, (opened) => {
   }
 })
 
+// 名前を変えたらエラーを消す
+watch(name, () => {
+  nameError.value = ''
+})
+
 async function submit() {
   if (submitting.value) {
     return

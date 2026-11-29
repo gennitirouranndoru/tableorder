@@ -305,8 +305,10 @@ async function confirmDeleteDish(dish) {
           <div style="display: flex; align-items: center; justify-content: space-between">
             <el-text tag="b">商品</el-text>
             <el-space>
+              <!-- null を「すべてのカテゴリ」の値として扱うため、空とみなす値から外す -->
               <el-select
                 v-model="selectedCategoryId"
+                :empty-values="[undefined]"
                 aria-label="カテゴリで絞り込む"
                 style="width: 200px"
               >

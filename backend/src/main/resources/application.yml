@@ -13,7 +13,8 @@ spring:
   servlet:
     multipart:
       # 商品画像の上限（2MB、API 詳細仕様 1.2）は AdminImageService で判定し、VALIDATION_ERROR を返す。
-      # ここは少し大きめにし、上限を少し超えた画像も受け取ってから理由を返せるようにする
+      # ここは少し大きめにし、上限を少し超えた画像も受け取ってから理由を返せるようにする。
+      # 5MB を超えると Tomcat が接続を閉じ、理由を返せないことがある（GlobalExceptionHandler）
       max-file-size: 5MB
       max-request-size: 5MB
   autoconfigure:

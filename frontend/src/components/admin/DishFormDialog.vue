@@ -87,6 +87,18 @@ async function upload({ file }) {
   }
 }
 
+// 値を変えた項目のエラーは消す。残りの項目のエラーは次の保存まで表示する
+for (const key of ['imageUrl', 'name', 'categoryId', 'price', 'sortOrder', 'description']) {
+  watch(
+    () => form[key],
+    () => {
+      if (fieldErrors.value[key]) {
+        fieldErrors.value = { ...fieldErrors.value, [key]: '' }
+      }
+    },
+  )
+}
+
 watch(visible, (opened) => {
   if (!opened) {
     return
@@ -212,10 +224,9 @@ async function submit() {
         </el-select>
       </el-form-item>
       <el-form-item label="税込価格（円）" required :error="fieldErrors.price">
+        <!-- 範囲外の値を黙って直さず、サーバーのエラーを表示するため min・max は付けない（US-20 受け入れ条件 2） -->
         <el-input-number
           v-model="form.price"
-          :min="0"
-          :max="999999"
           :step="10"
           :precision="0"
           :value-on-clear="null"

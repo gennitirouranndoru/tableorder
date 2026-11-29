@@ -48,7 +48,9 @@ public class GlobalExceptionHandler {
 		return validationError(ValidationErrorData.of(e.getName(), "値の形式が正しくありません"));
 	}
 
-	// 画像が multipart の上限（application.yml）を超えた場合
+	// 画像が multipart の上限（application.yml の 5MB）を超えた場合。
+	// ただし本文が大きいと、Tomcat が残りの本文を読まずに接続を閉じる（maxSwallowSize）ため、
+	// このレスポンスはクライアントに届かないことが多い。画面は送る前に 2MB 以下かを確かめるため、この動作で問題ないとする
 	@ExceptionHandler(MaxUploadSizeExceededException.class)
 	public ResponseEntity<ApiResponse<Object>> handleMaxUploadSizeExceeded(MaxUploadSizeExceededException e) {
 		return validationError(ValidationErrorData.of("file", "画像は 2MB 以下にしてください"));
