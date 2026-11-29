@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mikazuki.tableorder.stats.StatsMapper">
+
+    <!--
+        集計対象の利用セッションと、セッションごとの税込合計。
+        対象は会計済み（PAID）かつ closed_at が期間内のもの。強制クローズ・再開中（OPEN）は含まない（US-27）。
+        税込合計は確定済みの注文明細の有効数量から求める（技術設計書 7.5）。取消分は含まない。
+    -->
+    <sql id="paidSessions">
+        SELECT s.id,
+               s.guest_count,
+               s.closed_at,
+               COALESCE((SELECT SUM(oi.unit_price * (oi.quantity - oi.cancelled_quantity))
+                         FROM orders o
+                         JOIN order_items oi ON oi.order_id = o.id
+                         WHERE o.session_id = s.id), 0) AS session_sales
+        FROM table_sessions s
+        WHERE s.status = 'PAID'
+          AND s.closed_at &gt;= #{start}
+          AND s.closed_at &lt; #{end}
+    </sql>
+
+    <select id="selectSummary" resultType="com.mikazuki.tableorder.stats.SalesSummaryRow">
+        SELECT COALESCE(SUM(ps.session_sales), 0) AS total_sales,
+               COUNT(*)                           AS session_count,
+               COALESCE(SUM(ps.guest_count), 0)   AS guest_total
+        FROM (<include refid="paidSessions"/>) ps
+    </select>
+
+    <!--
+        dish_id ごとに有効数量と金額を集計する。全数を取り消した明細は含まない。
+        商品名は、その期間で最も新しい明細（注文日時、明細 ID の降順）の名前（API 詳細仕様 5.30）。
+    -->
+    <select id="selectDishSales" resultType="com.mikazuki.tableorder.stats.DishSalesRow">
+        SELECT t.dish_id,
+               MAX(CASE WHEN t.row_num = 1 THEN t.dish_name END) AS dish_name,
+               SUM(t.effective_quantity)                         AS quantity,
+               SUM(t.amount)                                     AS amount
+        FROM (SELECT oi.dish_id,
+                     oi.dish_name,
+                     oi.quantity - oi.cancelled_quantity                    AS effective_quantity,
+                     oi.unit_price * (oi.quantity - oi.cancelled_quantity) AS amount,
+                     ROW_NUMBER() OVER (PARTITION BY oi.dish_id
+                                        ORDER BY o.ordered_at DESC, oi.id DESC) AS row_num
+              FROM table_sessions s
+              JOIN orders o ON o.session_id = s.id
+              JOIN order_items oi ON oi.order_id = o.id
+              WHERE s.status = 'PAID'
+                AND s.closed_at &gt;= #{start}
+                AND s.closed_at &lt; #{end}
+                AND oi.quantity &gt; oi.cancelled_quantity) t
+        GROUP BY t.dish_id
+    </select>
+
+    <!-- 時刻は closed_at の時（0〜23）（API 詳細仕様 5.31） -->
+    <select id="selectHourlySales" resultType="com.mikazuki.tableorder.stats.HourlySalesRow">
+        SELECT HOUR(ps.closed_at)     AS hour,
+               SUM(ps.session_sales)  AS total_sales,
+               COUNT(*)               AS session_count
+        FROM (<include refid="paidSessions"/>) ps
+        GROUP BY HOUR(ps.closed_at)
+    </select>
+
+</mapper>

@@ -36,6 +36,11 @@ export function addDaysToDateText(dateText, days) {
   return date.toISOString().slice(0, 10)
 }
 
+// 「2026-11-29」の形の日付の曜日を返す。0 が日曜、1 が月曜
+export function weekdayOfDateText(dateText) {
+  return new Date(`${dateText}T00:00:00Z`).getUTCDay()
+}
+
 // 「2026-11-29」の形の日付を「11/29（日）」の形にする
 export function formatDateWithWeekday(dateText) {
   const date = new Date(`${dateText}T00:00:00Z`)

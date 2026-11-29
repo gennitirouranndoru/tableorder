@@ -52,6 +52,12 @@ const routes = [
         component: () => import('../views/admin/TablesView.vue'),
         meta: { title: 'テーブル管理' },
       },
+      {
+        path: 'stats',
+        name: 'admin-stats',
+        component: () => import('../views/admin/StatsView.vue'),
+        meta: { title: '売上統計' },
+      },
     ],
   },
 ]
