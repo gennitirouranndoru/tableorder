@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-// 画面のルートは技術設計書 6.2 に従い、実装時に追加する。
+// 画面のルートは技術設計書 6.2 に従う。
 // 各画面は遅延読み込みにし、顧客側に店舗側のコードを読み込ませない（技術設計書 6.1）。
 // 店舗側の画面のうち、ログインが必要なものは meta.requiresAdminAuth を付ける。
 const routes = [

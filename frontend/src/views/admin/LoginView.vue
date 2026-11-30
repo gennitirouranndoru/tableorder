@@ -4,7 +4,11 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAdminAuthStore } from '../../stores/adminAuth'
 import { ApiError } from '../../api/http'
 
+// ログイン画面（SC-S-01）。パスワードでログインする（US-10）。
+// 連続して失敗するとサーバーがロックし（US-10 受け入れ条件 3、7）、解除されるまで入力できなくする
+
 const DASHBOARD_PATH = '/admin'
+// 画面の文言は US-10 受け入れ条件 2 に合わせて固定する
 const INVALID_PASSWORD_MESSAGE = 'パスワードが正しくありません'
 
 const route = useRoute()
@@ -99,6 +103,7 @@ async function handleSubmit() {
     form.password = ''
     if (error instanceof ApiError && error.code === 'LOGIN_LOCKED') {
       applyLock(error.message, error.data?.lockedUntil)
+      // ロック期限がすでに過ぎている（端末の時計のずれなど）ときは、メッセージだけ表示する
       if (!locked.value) {
         errorMessage.value = error.message
       }

@@ -2,6 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.mikazuki.tableorder.order.OrderMapper">
 
+    <!-- 期間は from 以上 to 未満。同じ注文日時なら ID の降順にして、並びを毎回同じにする -->
     <select id="selectAdminOrders" resultType="com.mikazuki.tableorder.order.AdminOrderRow">
         SELECT o.id         AS order_id,
                o.ordered_at,
@@ -41,6 +42,10 @@
         WHERE oi.id = #{orderItemId}
     </select>
 
+    <!--
+        取消の前に明細の行をロックして読み直す（呼び出し元で利用セッションの行もロック済み）。
+        同じ明細を同時に取り消しても、取消数量の合計が注文数量を超えないようにする
+    -->
     <select id="selectItemByIdForUpdate" resultType="com.mikazuki.tableorder.order.OrderItem">
         SELECT id, order_id, dish_id, dish_name, unit_price, quantity, cancelled_quantity
         FROM order_items
@@ -48,12 +53,17 @@
         FOR UPDATE
     </select>
 
+    <!-- 明細は削除・上書きせず、取消数量を加算して記録する。有効数量は quantity - cancelled_quantity -->
     <update id="addCancelledQuantity">
         UPDATE order_items
         SET cancelled_quantity = cancelled_quantity + #{quantity}
         WHERE id = #{orderItemId}
     </update>
 
+    <!--
+        税込合計 = 明細金額（unit_price × 有効数量）の合計（技術設計書 7.5）。
+        単価は注文時点の値を使う。取消分は含まない。注文が無ければ 0
+    -->
     <select id="selectTotalAmount" resultType="int">
         SELECT COALESCE(SUM(oi.unit_price * (oi.quantity - oi.cancelled_quantity)), 0)
         FROM orders o
@@ -66,6 +76,7 @@
         VALUES (#{sessionId}, #{orderedAt})
     </insert>
 
+    <!-- 商品名・単価は注文時点の値を保存し、あとで商品を変更しても注文明細は変わらないようにする（技術設計書 7.3） -->
     <insert id="insertItems">
         INSERT INTO order_items (order_id, dish_id, dish_name, unit_price, quantity)
         VALUES

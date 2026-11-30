@@ -12,6 +12,7 @@ import { CALL_TYPES } from '../../utils/labels'
 // 店舗側の共通レイアウト（左のメニュー、上のヘッダー）。
 // 新規注文・呼び出しの通知は、どの店舗側の画面を開いていても出す（US-13、US-15）
 
+// 通知は 5 秒で自動的に閉じる
 const NOTIFICATION_DURATION_MS = 5000
 
 const NAV_ITEMS = [
@@ -33,7 +34,7 @@ const {
   play: playSound,
 } = useNotificationSound()
 
-// まだ作っていない画面はメニューで選べないようにする
+// ルートが登録されていない画面は、メニューで選べないようにする
 function isRouteAvailable(path) {
   return router.resolve(path).matched.length > 0
 }

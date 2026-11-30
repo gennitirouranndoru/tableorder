@@ -96,6 +96,7 @@ function addOrder(order) {
 
 // 会計・強制クローズ・再開で利用セッションの状態が変わったら、注文の状態表示を取り直す。
 // changedTable.sessionId はそのテーブルで OPEN の利用セッション（空席は null）
+// 表示中の状態（OPEN かどうか）と、そのセッションが今 OPEN かどうかが食い違う注文があれば、表示が古い
 function handleTableStatusChanged(changedTable) {
   const outdated = orders.value.some(
     (order) =>

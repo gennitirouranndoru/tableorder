@@ -36,6 +36,7 @@ http.interceptors.response.use(
         }),
       )
     }
+    // サーバーに届かなかった、または共通形式ではない応答（プロキシのエラーなど）は通信エラーにする
     return Promise.reject(
       new ApiError({
         status: error.response?.status ?? 0,

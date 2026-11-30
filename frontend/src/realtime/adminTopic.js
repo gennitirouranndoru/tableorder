@@ -23,6 +23,7 @@ function notifyMessage(frame) {
   try {
     message = JSON.parse(frame.body)
   } catch {
+    // 形式が正しくない通知は無視する
     return
   }
   listeners.forEach((listener) => listener.onMessage?.(message))
@@ -39,6 +40,7 @@ function activate() {
       listeners.forEach((listener) => listener.onConnect?.())
     },
     onWebSocketClose: () => {
+      // 購読をやめて閉じた古い接続の切断で、新しい接続の状態を上書きしない
       if (client === stompClient) {
         adminTopicStatus.value = 'disconnected'
       }

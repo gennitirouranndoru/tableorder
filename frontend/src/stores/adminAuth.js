@@ -3,6 +3,8 @@ import { ref } from 'vue'
 import * as adminAuthApi from '../api/adminAuth'
 import { ApiError } from '../api/http'
 
+// 店舗側のログイン状態（US-10）。ログインしているかの判定はサーバーが行い、
+// ここでは画面の移動（ルーターのガード）や表示の切り替えに使うため、確認した結果を覚えておく
 export const useAdminAuthStore = defineStore('adminAuth', () => {
   const loggedIn = ref(false)
   // サーバーにログイン状態を確認済みか

@@ -19,6 +19,7 @@ const { redirectIfClosed } = useClosedRedirect(tableToken)
 const { sessionToken, cartError, itemCount } = useSharedCart(tableToken, {
   onConnect: reload,
   onMessage: (message) => {
+    // 利用終了（SESSION_CLOSED）のときも取り直し、エラーの応答から利用終了画面へ移動する
     if (['ORDER_PLACED', 'ORDER_ITEM_CANCELLED', 'SESSION_CLOSED'].includes(message.type)) {
       reload()
     }

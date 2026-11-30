@@ -2,6 +2,8 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.mikazuki.tableorder.auth.AdminAccountMapper">
 
+    <!-- admin_account は管理者の 1 行（id = 1、V2 で登録）だけを持つため、どの SQL も id = 1 を対象にする（技術設計書 7.3） -->
+
     <select id="selectForUpdate" resultType="com.mikazuki.tableorder.auth.AdminAccount">
         SELECT id, password_hash, failed_login_count, locked_until, lock_count
         FROM admin_account

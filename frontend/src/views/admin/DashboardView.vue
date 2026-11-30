@@ -11,7 +11,9 @@ import { CALL_TYPES, DISPLAY_STATUSES } from '../../utils/labels'
 // ダッシュボード（SC-S-02）。テーブル状況（US-12）と直近の呼び出し履歴（US-15）を表示する。
 // 初期表示と再接続時は REST API で取得し、その間の変化は WebSocket の通知で反映する
 
+// 呼び出し履歴に表示する最大件数。ダッシュボード API が返す件数（20 件）と同じにする
 const MAX_RECENT_CALLS = 20
+// 経過時間の表示を更新する間隔（30 秒）
 const ELAPSED_REFRESH_MS = 30000
 
 const router = useRouter()
@@ -70,6 +72,7 @@ function applyTableStatus(changedTable) {
   tables.value[index] = changedTable
 }
 
+// 新しい呼び出しを先頭に追加する。REST API の取得と通知で同じ呼び出しが届いても二重に表示しない
 function addCall(call) {
   recentCalls.value = [
     call,
@@ -86,7 +89,7 @@ function handleMessage(message) {
 }
 
 // 利用中・会計待ちは現在のセッション、空席は最後に終了したセッションの詳細へ移動する。
-// テーブル詳細（SC-S-04）の画面がまだ無い間は移動しない
+// 一度も利用していない空席は移動先が無いため、移動しない。テーブル詳細（SC-S-04）のルートが無いときも移動しない
 function sessionPath(table) {
   const sessionId = table.sessionId ?? table.lastClosedSessionId
   if (sessionId === null) {
