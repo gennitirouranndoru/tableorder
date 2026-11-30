@@ -14,6 +14,9 @@ public interface DishMapper {
 	 */
 	List<DishRow> selectAll(@Param("categoryId") Long categoryId);
 
+	/** 表示中で論理削除されていない商品を、カテゴリの表示順、商品の表示順、ID の順に取得する */
+	List<DishRow> selectVisible();
+
 	/** 論理削除されていない商品を 1 件取得する。無ければ null */
 	DishRow selectById(@Param("dishId") long dishId);
 

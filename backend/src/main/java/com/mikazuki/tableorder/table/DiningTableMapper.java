@@ -14,6 +14,12 @@ public interface DiningTableMapper {
 	/** 論理削除されていないテーブルを 1 件取得する。無ければ null */
 	DiningTableRow selectById(@Param("tableId") long tableId);
 
+	/** テーブルトークンで論理削除されていないテーブルを 1 件取得する。無ければ null */
+	DiningTableRow selectByToken(@Param("tableToken") String tableToken);
+
+	/** テーブルトークンで論理削除されていないテーブルの行をロックし、ID を返す。無ければ null */
+	Long selectIdByTokenForUpdate(@Param("tableToken") String tableToken);
+
 	/** テーブルを追加する。採番した ID を param.tableId に設定する。同名があれば DuplicateKeyException */
 	int insert(DiningTableInsertParam param);
 

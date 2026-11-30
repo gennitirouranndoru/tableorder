@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mikazuki.tableorder.cart.CartMapper">
+
+    <select id="selectDish" resultType="com.mikazuki.tableorder.cart.CartDishRow">
+        SELECT id AS dish_id,
+               name,
+               sold_out,
+               visible,
+               deleted
+        FROM dishes
+        WHERE id = #{dishId}
+    </select>
+
+    <select id="selectQuantity" resultType="java.lang.Integer">
+        SELECT quantity
+        FROM cart_items
+        WHERE session_id = #{sessionId}
+          AND dish_id = #{dishId}
+    </select>
+
+    <!-- (session_id, dish_id) の一意制約（uk_cart_items_session_dish）で、同じ商品は数量を加算する -->
+    <insert id="insertOrAddQuantity">
+        INSERT INTO cart_items (session_id, dish_id, quantity)
+        VALUES (#{sessionId}, #{dishId}, #{quantity})
+        ON DUPLICATE KEY UPDATE quantity = quantity + #{quantity}
+    </insert>
+
+    <update id="updateQuantity">
+        UPDATE cart_items
+        SET quantity = #{quantity}
+        WHERE session_id = #{sessionId}
+          AND dish_id = #{dishId}
+    </update>
+
+    <delete id="deleteItem">
+        DELETE FROM cart_items
+        WHERE session_id = #{sessionId}
+          AND dish_id = #{dishId}
+    </delete>
+
+    <delete id="deleteAll">
+        DELETE FROM cart_items
+        WHERE session_id = #{sessionId}
+    </delete>
+
+    <!-- 追加した順（API 詳細仕様 2.3）。商品名・価格は現在の値 -->
+    <select id="selectItems" resultType="com.mikazuki.tableorder.cart.CartItemRow">
+        SELECT ci.dish_id,
+               d.name AS dish_name,
+               d.price,
+               d.image_url,
+               ci.quantity,
+               d.sold_out,
+               d.visible,
+               d.deleted
+        FROM cart_items ci
+        JOIN dishes d ON d.id = ci.dish_id
+        WHERE ci.session_id = #{sessionId}
+        ORDER BY ci.id
+    </select>
+</mapper>

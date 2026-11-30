@@ -28,6 +28,8 @@ public class AdminAuthService {
 	static final Duration MAX_LOCK_DURATION = Duration.ofHours(24);
 	/** BCrypt が扱えるパスワードの上限（UTF-8 のバイト数） */
 	static final int MAX_PASSWORD_BYTES = 72;
+	/** 新しいパスワードの文字数の下限（US-11）。文字数はコードポイントで数える */
+	static final int MIN_PASSWORD_LENGTH = 8;
 
 	private final AdminAccountMapper adminAccountMapper;
 	private final PasswordEncoder passwordEncoder;
@@ -45,9 +47,33 @@ public class AdminAuthService {
 	 */
 	@Transactional(noRollbackFor = BusinessException.class)
 	public void verifyPassword(String password) {
-		if (password.getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES) {
+		verifyPassword("password", password);
+	}
+
+	/**
+	 * 現在のパスワードを照合してから、新しいパスワードに変更する（US-11）。
+	 * 現在のパスワードの誤りはログインの失敗と同じく数え、上限に達するとロックする（API 詳細仕様 5.4）。
+	 * 新しいパスワードの検証は照合より先に行い、入力ミスで失敗回数を増やさない。
+	 */
+	@Transactional(noRollbackFor = BusinessException.class)
+	public void changePassword(String currentPassword, String newPassword) {
+		if (newPassword.codePointCount(0, newPassword.length()) < MIN_PASSWORD_LENGTH) {
 			throw new BusinessException(ErrorCode.VALIDATION_ERROR,
-					ValidationErrorData.of("password", "パスワードが長すぎます"));
+					ValidationErrorData.of("newPassword", MIN_PASSWORD_LENGTH + " 文字以上で入力してください"));
+		}
+		if (exceedsMaxBytes(newPassword)) {
+			throw new BusinessException(ErrorCode.VALIDATION_ERROR,
+					ValidationErrorData.of("newPassword", "パスワードが長すぎます"));
+		}
+
+		verifyPassword("currentPassword", currentPassword);
+		adminAccountMapper.updatePasswordHash(passwordEncoder.encode(newPassword));
+	}
+
+	private void verifyPassword(String field, String password) {
+		if (exceedsMaxBytes(password)) {
+			throw new BusinessException(ErrorCode.VALIDATION_ERROR,
+					ValidationErrorData.of(field, "パスワードが長すぎます"));
 		}
 
 		AdminAccount account = adminAccountMapper.selectForUpdate();
@@ -81,6 +107,10 @@ public class AdminAuthService {
 		}
 		adminAccountMapper.updateLoginAttempt(failedLoginCount, null, lockCount);
 		throw new BusinessException(ErrorCode.INVALID_PASSWORD);
+	}
+
+	private static boolean exceedsMaxBytes(String password) {
+		return password.getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES;
 	}
 
 	/** n 回目のロック時間。15 分 × 2^(n − 1)、最長 24 時間 */

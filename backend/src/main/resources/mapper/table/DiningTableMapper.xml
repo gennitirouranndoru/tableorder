@@ -26,6 +26,21 @@
           AND t.deleted = FALSE
     </select>
 
+    <!-- table_token は ascii_bin のため、大文字・小文字を区別して比べる -->
+    <select id="selectByToken" resultType="com.mikazuki.tableorder.table.DiningTableRow">
+        <include refid="selectColumns"/>
+        WHERE t.table_token = #{tableToken}
+          AND t.deleted = FALSE
+    </select>
+
+    <select id="selectIdByTokenForUpdate" resultType="java.lang.Long">
+        SELECT id
+        FROM dining_tables
+        WHERE table_token = #{tableToken}
+          AND deleted = FALSE
+        FOR UPDATE
+    </select>
+
     <insert id="insert" useGeneratedKeys="true" keyProperty="tableId" keyColumn="id">
         INSERT INTO dining_tables (name, table_token)
         VALUES (#{name}, #{tableToken})

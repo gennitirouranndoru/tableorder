@@ -14,4 +14,7 @@ public interface AdminAccountMapper {
 	/** ログイン失敗回数、ロック期限、ロック回数を更新する */
 	int updateLoginAttempt(@Param("failedLoginCount") int failedLoginCount,
 			@Param("lockedUntil") LocalDateTime lockedUntil, @Param("lockCount") int lockCount);
+
+	/** パスワードのハッシュ値を更新する */
+	int updatePasswordHash(@Param("passwordHash") String passwordHash);
 }

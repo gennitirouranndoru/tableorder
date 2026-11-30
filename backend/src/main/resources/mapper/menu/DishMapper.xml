@@ -27,6 +27,14 @@
         ORDER BY c.sort_order, c.id, d.sort_order, d.id
     </select>
 
+    <!-- 顧客向けメニュー（API 詳細仕様 4.4）。非表示と論理削除の商品を除く -->
+    <select id="selectVisible" resultType="com.mikazuki.tableorder.menu.DishRow">
+        <include refid="selectColumns"/>
+        WHERE d.deleted = FALSE
+          AND d.visible = TRUE
+        ORDER BY c.sort_order, c.id, d.sort_order, d.id
+    </select>
+
     <select id="selectById" resultType="com.mikazuki.tableorder.menu.DishRow">
         <include refid="selectColumns"/>
         WHERE d.id = #{dishId}

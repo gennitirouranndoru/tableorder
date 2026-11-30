@@ -17,4 +17,10 @@
         WHERE id = 1
     </update>
 
+    <update id="updatePasswordHash">
+        UPDATE admin_account
+        SET password_hash = #{passwordHash}
+        WHERE id = 1
+    </update>
+
 </mapper>

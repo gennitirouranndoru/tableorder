@@ -61,4 +61,17 @@
         WHERE o.session_id = #{sessionId}
     </select>
 
+    <insert id="insertOrder" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO orders (session_id, ordered_at)
+        VALUES (#{sessionId}, #{orderedAt})
+    </insert>
+
+    <insert id="insertItems">
+        INSERT INTO order_items (order_id, dish_id, dish_name, unit_price, quantity)
+        VALUES
+        <foreach item="item" collection="items" separator=",">
+            (#{orderId}, #{item.dishId}, #{item.dishName}, #{item.unitPrice}, #{item.quantity})
+        </foreach>
+    </insert>
+
 </mapper>

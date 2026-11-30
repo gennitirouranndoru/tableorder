@@ -8,6 +8,10 @@ spring:
     deserialization:
       # 整数の項目に小数（1.5 など）が送られたら切り捨てずに入力エラーにする（API 詳細仕様 1.2）
       accept-float-as-int: false
+    datatype:
+      enum:
+        # 種別などの定数に数値（1 など）が送られたら、定数の順番として読まずに入力エラーにする
+        fail-on-numbers-for-enums: true
   flyway:
     locations: classpath:db/migration
   servlet:

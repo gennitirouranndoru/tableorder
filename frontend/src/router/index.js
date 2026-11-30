@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useAdminAuthStore } from '../stores/adminAuth'
 
 // 画面のルートは技術設計書 6.2 に従い、実装時に追加する。
 // 各画面は遅延読み込みにし、顧客側に店舗側のコードを読み込ませない（技術設計書 6.1）。
@@ -9,6 +8,38 @@ const routes = [
     // サイトのトップは店舗側に振り分ける（顧客は QR コードの /t/:tableToken から入る）
     path: '/',
     redirect: '/admin',
+  },
+  {
+    // QR コードの読み取り先。テーブルの状態を確認し、人数入力またはメニューに振り分ける
+    path: '/t/:tableToken',
+    name: 'customer-entry',
+    component: () => import('../views/customer/EntryView.vue'),
+  },
+  {
+    path: '/t/:tableToken/guests',
+    name: 'customer-guests',
+    component: () => import('../views/customer/GuestsView.vue'),
+  },
+  {
+    path: '/t/:tableToken/menu',
+    name: 'customer-menu',
+    component: () => import('../views/customer/MenuView.vue'),
+  },
+  {
+    path: '/t/:tableToken/cart',
+    name: 'customer-cart',
+    component: () => import('../views/customer/CartView.vue'),
+  },
+  {
+    path: '/t/:tableToken/orders',
+    name: 'customer-orders',
+    component: () => import('../views/customer/OrdersView.vue'),
+  },
+  {
+    // 利用終了・エラー（SC-C-07）。?reason=invalid のときは無効な QR コードの表示にする
+    path: '/t/:tableToken/closed',
+    name: 'customer-closed',
+    component: () => import('../views/customer/ClosedView.vue'),
   },
   {
     path: '/admin/login',
@@ -58,6 +89,12 @@ const routes = [
         component: () => import('../views/admin/StatsView.vue'),
         meta: { title: '売上統計' },
       },
+      {
+        path: 'settings',
+        name: 'admin-settings',
+        component: () => import('../views/admin/SettingsView.vue'),
+        meta: { title: '設定' },
+      },
     ],
   },
 ]
@@ -75,6 +112,8 @@ router.beforeEach(async (to) => {
     return true
   }
 
+  // 店舗側の画面を開くときだけ読み込み、顧客側に店舗側のコードを含めない（技術設計書 6.1）
+  const { useAdminAuthStore } = await import('../stores/adminAuth')
   const adminAuthStore = useAdminAuthStore()
   const loggedIn = await adminAuthStore.ensureChecked()
 

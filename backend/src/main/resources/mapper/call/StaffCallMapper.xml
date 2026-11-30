@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mikazuki.tableorder.call.StaffCallMapper">
+
+    <!-- 索引 idx_staff_calls_session_type_called_at を使う -->
+    <select id="selectLatestCalledAt" resultType="java.time.LocalDateTime">
+        SELECT MAX(called_at)
+        FROM staff_calls
+        WHERE session_id = #{sessionId}
+          AND call_type = #{callType}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO staff_calls (session_id, call_type, called_at)
+        VALUES (#{sessionId}, #{callType}, #{calledAt})
+    </insert>
+
+</mapper>

@@ -17,10 +17,11 @@ import org.springframework.stereotype.Component;
 
 import com.mikazuki.tableorder.auth.AdminLoginExpirationFilter;
 import com.mikazuki.tableorder.auth.AdminSessionManager;
+import com.mikazuki.tableorder.session.TableSessionMapper;
 
 /**
  * 購読時の権限チェック（技術設計書 10.2）。許可しない購読は拒否し、接続を切る。
- * セッション向けトピックは顧客側の機能を実装するときに追加する。それまでは店舗向けトピック以外を拒否する。
+ * 店舗向けトピックはログイン済み、セッション向けトピックはセッショントークンが存在することを確かめる。
  */
 @Component
 public class SubscriptionAuthorizationInterceptor implements ChannelInterceptor {
@@ -28,9 +29,11 @@ public class SubscriptionAuthorizationInterceptor implements ChannelInterceptor 
 	private static final String ADMIN_AUTHORITY = "ROLE_" + AdminSessionManager.ADMIN_ROLE;
 
 	private final Clock clock;
+	private final TableSessionMapper tableSessionMapper;
 
-	public SubscriptionAuthorizationInterceptor(Clock clock) {
+	public SubscriptionAuthorizationInterceptor(Clock clock, TableSessionMapper tableSessionMapper) {
 		this.clock = clock;
+		this.tableSessionMapper = tableSessionMapper;
 	}
 
 	@Override
@@ -45,11 +48,18 @@ public class SubscriptionAuthorizationInterceptor implements ChannelInterceptor 
 		}
 		if (StompCommand.SUBSCRIBE.equals(accessor.getCommand())) {
 			String destination = accessor.getDestination();
-			if (!RealtimeTopics.ADMIN.equals(destination)) {
+			if (RealtimeTopics.ADMIN.equals(destination)) {
+				if (!isLoggedInAdmin(accessor.getUser(), accessor.getSessionAttributes())) {
+					throw new MessageDeliveryException("ログインしてください");
+				}
+			} else if (destination != null && destination.startsWith(RealtimeTopics.SESSION_PREFIX)) {
+				// セッション向けトピックは、セッショントークンが存在すれば購読できる
+				String sessionToken = destination.substring(RealtimeTopics.SESSION_PREFIX.length());
+				if (sessionToken.isEmpty() || tableSessionMapper.selectByToken(sessionToken) == null) {
+					throw new MessageDeliveryException("このトピックは購読できません");
+				}
+			} else {
 				throw new MessageDeliveryException("このトピックは購読できません");
-			}
-			if (!isLoggedInAdmin(accessor.getUser(), accessor.getSessionAttributes())) {
-				throw new MessageDeliveryException("ログインしてください");
 			}
 		}
 		return message;

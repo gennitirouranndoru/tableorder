@@ -9,6 +9,20 @@
         FOR UPDATE
     </select>
 
+    <select id="selectByTokenForUpdate" resultType="com.mikazuki.tableorder.session.TableSession">
+        SELECT id, session_token, table_id, status
+        FROM table_sessions
+        WHERE session_token = #{sessionToken}
+        FOR UPDATE
+    </select>
+
+    <!-- ロックしない。読み取りだけの顧客 API で使う -->
+    <select id="selectByToken" resultType="com.mikazuki.tableorder.session.TableSession">
+        SELECT id, session_token, table_id, status
+        FROM table_sessions
+        WHERE session_token = #{sessionToken}
+    </select>
+
     <!-- ロックしない。テーブル ID は変わらないため、ロックの前に読んでよい -->
     <select id="selectTableIdById" resultType="java.lang.Long">
         SELECT table_id
@@ -87,5 +101,36 @@
         WHERE id = #{sessionId}
           AND status &lt;&gt; 'OPEN'
     </update>
+
+    <!-- 呼び出し元でテーブルの行をロックし、OPEN が無いことを確認済み -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="sessionId" keyColumn="id">
+        INSERT INTO table_sessions (session_token, table_id, guest_count, status, started_at)
+        VALUES (#{sessionToken}, #{tableId}, #{guestCount}, 'OPEN', #{startedAt})
+    </insert>
+
+    <update id="clearCheckoutRequested">
+        UPDATE table_sessions
+        SET checkout_requested = FALSE
+        WHERE id = #{sessionId}
+    </update>
+
+    <!-- 条件に checkout_requested = FALSE を入れ、すでに会計待ちなら 0 件にする -->
+    <update id="markCheckoutRequested">
+        UPDATE table_sessions
+        SET checkout_requested = TRUE
+        WHERE id = #{sessionId}
+          AND checkout_requested = FALSE
+    </update>
+
+    <select id="selectCustomerSessionById" resultType="com.mikazuki.tableorder.session.CustomerSessionRow">
+        SELECT s.session_token,
+               t.name AS table_name,
+               s.guest_count,
+               s.checkout_requested,
+               s.started_at
+        FROM table_sessions s
+        JOIN dining_tables t ON t.id = s.table_id
+        WHERE s.id = #{sessionId}
+    </select>
 
 </mapper>

@@ -17,6 +17,15 @@ const fileDateTimeFormatter = new Intl.DateTimeFormat('ja-JP', {
   hourCycle: 'h23',
 })
 
+const monthDayTimeFormatter = new Intl.DateTimeFormat('ja-JP', {
+  timeZone: 'Asia/Tokyo',
+  month: 'numeric',
+  day: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+
 const dateFormatter = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Tokyo',
   year: 'numeric',
@@ -56,6 +65,11 @@ export function formatYen(amount) {
 // ISO 8601 の日時文字列を「20:05」の形にする
 export function formatTime(dateTimeText) {
   return timeFormatter.format(new Date(dateTimeText))
+}
+
+// ISO 8601 の日時文字列を「11/28 20:07」の形にする
+export function formatMonthDayTime(dateTimeText) {
+  return monthDayTimeFormatter.format(new Date(dateTimeText))
 }
 
 // ISO 8601 の日時文字列を「2026/11/28 20:07」の形にする

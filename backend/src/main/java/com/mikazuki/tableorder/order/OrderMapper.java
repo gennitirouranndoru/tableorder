@@ -27,6 +27,12 @@ public interface OrderMapper {
 	/** 取消数量を足す */
 	int addCancelledQuantity(@Param("orderItemId") long orderItemId, @Param("quantity") int quantity);
 
+	/** 注文を登録する。採番した ID を order.id に設定する */
+	int insertOrder(Order order);
+
+	/** 注文明細をまとめて登録する。商品名と単価は注文時点の値（取消数量は 0） */
+	int insertItems(@Param("orderId") long orderId, @Param("items") List<OrderItem> items);
+
 	/** 利用セッションの税込合計（確定済みの注文明細の有効数量から求める） */
 	int selectTotalAmount(@Param("sessionId") long sessionId);
 }
